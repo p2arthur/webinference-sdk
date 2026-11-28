@@ -1,0 +1,36 @@
+{
+  "name": "@p2arthur/webinference-sdk",
+  "version": "0.1.0",
+  "description": "Inspect and run browser-ready Hugging Face models for chat, image generation, and text classification.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": ["dist", "index.d.ts", "third-party-licenses"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "vite build",
+    "prepack": "npm run build",
+    "test": "node --test",
+    "refresh:catalog": "node scripts/refresh-model-catalog.mjs"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@litert-lm/core": "0.20.0",
+    "@noble/hashes": "2.0.1",
+    "onnxruntime-web": "1.31.1",
+    "vite": "8.4.0"
+  }
+}

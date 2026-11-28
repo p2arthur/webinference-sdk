@@ -1,0 +1,3340 @@
+[
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 182068553,
+        "sha256": "933577110303a2964096d19b6f15d3b4639bef7f99481ac0b61d9f3ad72f392a"
+      },
+      {
+        "path": "config.json",
+        "size": 861
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2104556
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3764
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen2.5-0.5B-Instruct",
+    "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 786156820,
+        "sha256": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+      },
+      {
+        "path": "config.json",
+        "size": 678
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 7031673
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7849
+      },
+      {
+        "path": "generation_config.json",
+        "size": 242
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "litert-chat",
+    "repo": "litert-community/gemma-4-E2B-it-litert-lm",
+    "revision": "2e12bfd869b2962984f97a1f2a26807316d534cc",
+    "files": [
+      {
+        "path": "gemma-4-E2B-it-web.litertlm",
+        "size": 2008432640,
+        "sha256": "3a08e8d94e23b814ae5414469c370c503813949acb8ceaa17e4ebf8a35af35b5"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "litert-chat",
+    "repo": "litert-community/gemma-4-E4B-it-litert-lm",
+    "revision": "f254b5ba6e36f7d89cc7892e268e9877bc20f0a0",
+    "files": [
+      {
+        "path": "gemma-4-E4B-it-web.litertlm",
+        "size": 2969059328,
+        "sha256": "3904d826d5dddd25ea173e85204caec09e68ba038116e9b992b69cbdc94f57a0"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "litert-chat",
+    "repo": "litert-community/gemma-4-12B-it-litert-lm",
+    "revision": "689ac189e26fa5ca9b59b9f9e067690c1be3810b",
+    "files": [
+      {
+        "path": "gemma-4-12B-it-web.litertlm",
+        "size": 5986074624,
+        "sha256": "d37f9392b4f093b470b50b72624c9a752cc0b288ed549b769037cbbd04024449"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "litert-chat",
+    "repo": "litert-community/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2557628071a7ce0c859894eef304a02f683e0f0c",
+    "files": [
+      {
+        "path": "Qwen2.5-Coder-1.5B-Instruct_int4.litertlm",
+        "size": 1118076928,
+        "sha256": "289e5071b2b92218f97d2503cd35160c30e06693c39c7afb7447711c42dd0e30"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "janus-image",
+    "repo": "onnx-community/Janus-Pro-1B-ONNX",
+    "revision": "04efdf2e36cb07a034b0d94f7322356b292f0418",
+    "files": [
+      {
+        "path": "config.json",
+        "size": 1888
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 4718995
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 1355
+      },
+      {
+        "path": "processor_config.json",
+        "size": 288
+      },
+      {
+        "path": "preprocessor_config.json",
+        "size": 346
+      },
+      {
+        "path": "onnx/prepare_inputs_embeds_q4.onnx",
+        "size": 1038802881,
+        "sha256": "380c548a75687004c47f7a988f474d03d052b2154292e2a4d001d74d4d2cc845"
+      },
+      {
+        "path": "onnx/language_model_q4f16.onnx",
+        "size": 698231365,
+        "sha256": "bda78684bd85d4beda5558179e2a5da960f13969f111a8024f75be11cdef9a61"
+      },
+      {
+        "path": "onnx/lm_head_fp16.onnx",
+        "size": 419430700,
+        "sha256": "215ccbdb0efd6067e68b3057ba798802727d36795b064fd95dea5a4c79f8a733"
+      },
+      {
+        "path": "onnx/gen_head_fp16.onnx",
+        "size": 75536078,
+        "sha256": "59563c2c872555def6959653ad078bfe93d3484f6f9e692e25160ac2dadf4eae"
+      },
+      {
+        "path": "onnx/gen_img_embeds_fp16.onnx",
+        "size": 8695058,
+        "sha256": "1501cac82ce8d4b26b27af5f9f993b1575e27a42a09d07ac508feaebb79aedde"
+      },
+      {
+        "path": "onnx/image_decode.onnx",
+        "size": 170460651,
+        "sha256": "5395223c9212df6dca1f29a540f7c5c78971c0d2ee7a3ac88a4e8f5f2b227fb8"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "sd-turbo",
+    "repo": "schmuell/sd-turbo-ort-web",
+    "revision": "ace89b7d2cd849f9a73914cdbb8a3ea60c853dd1",
+    "files": [
+      {
+        "path": "text_encoder/model.onnx",
+        "size": 681393168,
+        "sha256": "5d1f5bd3286abf26313a9e87db6fd32e47d8b1b2a84ffdf470884c3fe89497c4"
+      },
+      {
+        "path": "unet/model.onnx",
+        "size": 1733430199,
+        "sha256": "7468133d9f7babec9cf6636e160188fe25aad206792c0abdaa722edc676963c4"
+      },
+      {
+        "path": "vae_decoder/model.onnx",
+        "size": 99094314,
+        "sha256": "b37a85f91a982811957abd6cfb617499742309f7b8e253240da3132e533a7605"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "laya-choice",
+    "repo": "onnx-community/laya-ONNX",
+    "revision": "42e2a6e3b3708c8ff5f61f4aa75c314b1449199b",
+    "files": [
+      {
+        "path": "config.json",
+        "size": 3281
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3583228
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 308
+      },
+      {
+        "path": "onnx/model_fp16.onnx",
+        "size": 4466054,
+        "sha256": "027403a80579f1546bac9831383c00ab9469a4e7c37aa8f68fdcecd85f8ef29e"
+      },
+      {
+        "path": "onnx/model_fp16.onnx_data",
+        "size": 842587136,
+        "sha256": "6631bd51ee258787336568fda528ae3534fb5a3e13386558e7502043cbff4828"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 387943246,
+        "sha256": "a4ffda96e65beafc6f6cef0cbcf9fdc1cbdd79c230906bf3897d190547c7a596"
+      },
+      {
+        "path": "config.json",
+        "size": 846
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2104556
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3764
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1411969607,
+        "sha256": "467b7b8f62d99f184d3628d24b8d65c151e331695f6e9ea997616c4e279e9a51"
+      },
+      {
+        "path": "config.json",
+        "size": 908
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2104556
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3764
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "HuggingFaceTB/SmolLM3-3B-Base",
+    "revision": "d78a42f79198603e614095753484a04c10c2b940",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 300202,
+        "sha256": "9db16322adae1710715a50b024280d132e5341c6347ad948263c28332b4adb3f"
+      },
+      {
+        "path": "config.json",
+        "size": 943
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 17208861,
+        "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 50405
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 2842501120,
+        "sha256": "72052f72b4d09e2e18a764fd9b221921b4bf91161ce85dbdafdeb3e9be1a8cb3"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 126
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen3-0.6B-ONNX",
+    "revision": "79346d370dfae34801d26993fda9ae2372900fd0",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 919096585,
+        "sha256": "d43d836fc5e240df9013733ccd214972c5d21bd9ec47e574e4f1e359cf90aed0"
+      },
+      {
+        "path": "config.json",
+        "size": 912
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117040,
+        "sha256": "e7a95fce95bf5b0946d0ddb3f9d7caa030b7e850bbe92b0edb26bcf563e9f3d5"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 10369
+      },
+      {
+        "path": "generation_config.json",
+        "size": 219
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4116
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/llama2.c-stories15M",
+    "revision": "17c2f1eabe1e163acc15ad35e225794e7b907682",
+    "files": [
+      {
+        "path": "onnx/decoder_model_merged_q4.onnx",
+        "size": 41026628,
+        "sha256": "20e44f18a88392a4c7e71715dfea5a083629c7053639c16265b63f7f39ee7357"
+      },
+      {
+        "path": "config.json",
+        "size": 595
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1842767
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 825
+      },
+      {
+        "path": "generation_config.json",
+        "size": 111
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/distilgpt2",
+    "revision": "a41c10485c18a64b6606729b6a082330cbd8f49e",
+    "files": [
+      {
+        "path": "onnx/decoder_model_merged_q4.onnx",
+        "size": 329114539,
+        "sha256": "1ca7b488648d17eca4d4b1a6e7ff4e557180b85e189028888bfee1356db5cd5f"
+      },
+      {
+        "path": "config.json",
+        "size": 987
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2107653
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 234
+      },
+      {
+        "path": "generation_config.json",
+        "size": 124
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/Qwen1.5-0.5B-Chat",
+    "revision": "340777bb38067a8a5af921a405e3206a8cc2f318",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 832860847,
+        "sha256": "b9ae04c89784205870af870c66a9fca9e40ab8eff72a4b1781d01bbd32ea55b3"
+      },
+      {
+        "path": "config.json",
+        "size": 677
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 7028015
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 1168
+      },
+      {
+        "path": "generation_config.json",
+        "size": 179
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen2.5-1.5B-Instruct",
+    "revision": "d54957e3af1be04546436e874a60fe386041b244",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1787566590,
+        "sha256": "70c24509f760fed9a8f50391165c46a87660197028a42c4547763f1c173ddea6"
+      },
+      {
+        "path": "config.json",
+        "size": 809
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 7031673
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7849
+      },
+      {
+        "path": "generation_config.json",
+        "size": 242
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/gpt2",
+    "revision": "bf2c7f02e0b826c60d03af341171bde20893da66",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 499625644,
+        "sha256": "eca5fb461d8a6881d975e1db7324d57a007a295e644f470407741e9637d2a23f"
+      },
+      {
+        "path": "config.json",
+        "size": 884
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2107653
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 234
+      },
+      {
+        "path": "generation_config.json",
+        "size": 124
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/gemma-3-1b-it-ONNX",
+    "revision": "a58439f40017d3b99c7d378ff525e54e0ba08ebf",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 347363,
+        "sha256": "69686023e5892376e38fcbcdd0c77af432c55b3bcd03aee6d561bd1f04507da0"
+      },
+      {
+        "path": "config.json",
+        "size": 1975
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 20323013,
+        "sha256": "55da1312bdf1d7d8fe8d9d1b3eed04086261149e6034e0ac3f8c633b67f5aac8"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 2327
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 859106816,
+        "sha256": "c2370070be257a98d50e17d81be13e18304c39e7e6d9d1416f8f883681d2a17b"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 244
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 1532
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "sallani/PrivaMesh-Edge",
+    "revision": "d464a16b9320650cb68b7d1057211bb7f98beb21",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 242522,
+        "sha256": "cb3615746a988839308507933d4e0501ff695e747a0a0ce15c0ef53083f8ec54"
+      },
+      {
+        "path": "config.json",
+        "size": 1652
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 20323013,
+        "sha256": "55da1312bdf1d7d8fe8d9d1b3eed04086261149e6034e0ac3f8c633b67f5aac8"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 2313
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 322933248,
+        "sha256": "25c4a14af32fc1011a90504076024b0e1f65f915e9690b44a5484200d2e20851"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 202
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 1532
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen3-1.7B-ONNX",
+    "revision": "3231b522c6e703b2f9b3cd8ea27426a1289a02f2",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 2147212861,
+        "sha256": "3763020b62164be3d9c31dc6b15aa042052f5a9da846e991f6c45e0f1a6dced7"
+      },
+      {
+        "path": "config.json",
+        "size": 943
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117040,
+        "sha256": "e7a95fce95bf5b0946d0ddb3f9d7caa030b7e850bbe92b0edb26bcf563e9f3d5"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 10369
+      },
+      {
+        "path": "generation_config.json",
+        "size": 219
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4116
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/gemma-3-270m-it-ONNX",
+    "revision": "2dbbfdb1b59bd034eb959428c6a7da9dd7ea27f0",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 242522,
+        "sha256": "cb3615746a988839308507933d4e0501ff695e747a0a0ce15c0ef53083f8ec54"
+      },
+      {
+        "path": "config.json",
+        "size": 1652
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 20323013,
+        "sha256": "55da1312bdf1d7d8fe8d9d1b3eed04086261149e6034e0ac3f8c633b67f5aac8"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 2313
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 322933248,
+        "sha256": "25c4a14af32fc1011a90504076024b0e1f65f915e9690b44a5484200d2e20851"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 202
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 1532
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Llama-3.2-1B-Instruct-ONNX",
+    "revision": "82ac69368916173bad498ad390290faab92d4fb0",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 149112,
+        "sha256": "a3a6f10916f79379d15cfa9270b7be0d09be2b80fe0872bd7030eaf9001baf46"
+      },
+      {
+        "path": "config.json",
+        "size": 1161
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11574638,
+        "sha256": "3a223ade375cc1d13b04e897ce1d36a04f50140e1ba3d107021ea68d4b5e614c"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 55306
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1692672000,
+        "sha256": "07cc629ef2cb7fdb18615ce2e4f3774f763e6fc840207d772a8b511eead36647"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 188
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 3827
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/SmolLM2-135M-ONNX",
+    "revision": "d0ae6834f1df45e0e95b5fdae95e536f9ca7cd3f",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 275214,
+        "sha256": "ecdb1921458b722930d621f7deef21097430ec4a096f6cf22636ce0e7107ec6d"
+      },
+      {
+        "path": "config.json",
+        "size": 1035
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2053526
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3687
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 181839104,
+        "sha256": "89625d22026f0ccba8ba6007b18818647a28c4fc39c392101f0408f089e63c21"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 116
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/SmolLM2-135M-Instruct-ONNX-MHA",
+    "revision": "5b6682c7c9df18f004bfb7e635cba3f3d98537d8",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 182400492,
+        "sha256": "dc846d8aa41f67480f4b3f94b71ab78d5b229bb6da576d7d90b7510924eda615"
+      },
+      {
+        "path": "config.json",
+        "size": 936
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2053526
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3794
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+    "revision": "604bb1988ff789d5024d589c63cf9ae81c0c8ab5",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 862087110,
+        "sha256": "2df7ea9739c3c26bd9d2cad0815768a5a0a985d4b5548b7de80c5e85e9a97b47"
+      },
+      {
+        "path": "config.json",
+        "size": 916
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7849
+      },
+      {
+        "path": "generation_config.json",
+        "size": 243
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen3-4B-ONNX",
+    "revision": "ca652ef636e8b121ff4a1607c37ab578cb866987",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 59762833,
+        "sha256": "d3e946f9e38577411b0251051c91a1f20c3c0c831e1cf76a13c58ce279d950de"
+      },
+      {
+        "path": "config.json",
+        "size": 1780
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117040,
+        "sha256": "e7a95fce95bf5b0946d0ddb3f9d7caa030b7e850bbe92b0edb26bcf563e9f3d5"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 10425
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 2096005120,
+        "sha256": "050398248de4fce7b31b2d2caa909596e4c7aa0f35696270df46b8aaf2209fc8"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_1",
+        "size": 677150720,
+        "sha256": "363ff5e70ebeb5866afea8eb80b7bdfe22d94d735a8c4d2ebf90c75424c2a410"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 219
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4168
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/DeepSeek-R1-Distill-Qwen-1.5B-ONNX",
+    "revision": "90c5edf28c2538b20f85a3c83e6413810b7579ee",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1966462264,
+        "sha256": "3c64abf7c85102af29c0c0231caf754e981faebfa83ef9530fb457d2c5140b04"
+      },
+      {
+        "path": "config.json",
+        "size": 1000
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117072
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7062
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/LaMini-GPT-124M",
+    "revision": "7fead1738e2c0dc5add1bef2826042ea0a460ee1",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 499628716,
+        "sha256": "d7ee5bce0f91694fb248fcbb15e49bc76e6c6a38a47c9004f5cd32c655c1a8a6"
+      },
+      {
+        "path": "config.json",
+        "size": 903
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2107833
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 753
+      },
+      {
+        "path": "generation_config.json",
+        "size": 124
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "774cc908b6c2be23bc4e8d4e401e4f8b8fba7daf",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1915754790,
+        "sha256": "3be13b6b30c1c152bd36e5a886a36800d404f56494c74e2fdf1d634d175372e1"
+      },
+      {
+        "path": "config.json",
+        "size": 948
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7849
+      },
+      {
+        "path": "generation_config.json",
+        "size": 242
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/llama2.c-stories110M",
+    "revision": "9a520bc089ff2385c93d8b7bcb70d34e270d8d98",
+    "files": [
+      {
+        "path": "onnx/decoder_model_merged_q4.onnx",
+        "size": 152621898,
+        "sha256": "67fe2925907ee6c0f382d094d41d1bacd7a37d63f00f29b1c5cb8a171d91bfd6"
+      },
+      {
+        "path": "config.json",
+        "size": 601
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1842767
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 825
+      },
+      {
+        "path": "generation_config.json",
+        "size": 111
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "PeytonT/SimulateAnything-Gemma-3-1B-v3",
+    "revision": "7a26821f629e0d4dee96d2df6f426beb4ad33be2",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1580279,
+        "sha256": "ef466448508b978813ceb96e1ebdeae2e11288a3d3a5bfe24070a3997b7f03b2"
+      },
+      {
+        "path": "config.json",
+        "size": 1736
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 33384568,
+        "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 1158484
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1753623040,
+        "sha256": "45fc5893c1b01f75b218dee2b6fb81ccc6834b65ac6b9d9b1049faba69890a3e"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 210
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 1532
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen3-0.6B-ONNX-OPT",
+    "revision": "4799e655597b49210adb5c1ebe5b9d3bd04005a0",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 369635,
+        "sha256": "be5f0d8d03ac387bdd2d2582e4e114ca3c23a44b70bf03be609844542107745c"
+      },
+      {
+        "path": "config.json",
+        "size": 1770
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117036
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 5051
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 403007488,
+        "sha256": "22f7763f31c1be426affc5b14cc37aa9c1c48e29d8ff043551a20606bd105e0f"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 249
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4168
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Llama-3.2-1B-Instruct-q4f16",
+    "revision": "1089a6ec8011cc0acc4eacd544ced5cd4f524ab0",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 1237750815,
+        "sha256": "ea5d19b03c6050b54f95b260eae3482ceaf05a891c3364db94104764d5092f2b"
+      },
+      {
+        "path": "config.json",
+        "size": 966
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9085657
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 55277
+      },
+      {
+        "path": "generation_config.json",
+        "size": 189
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Bonsai-1.7B-ONNX",
+    "revision": "89d9efdafdad2249a8c8f1568ecf2f1707866d31",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 370270,
+        "sha256": "7bc690903a3985c4429bdb2e5248a91a8c46b84b5c3552032a3f08882c5a9d14"
+      },
+      {
+        "path": "config.json",
+        "size": 1981
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117036
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 5261
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1119057824,
+        "sha256": "35046ab257c704b26e28ad2cce12fa8e367e394e82ea85bebe101c07b223ea3e"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 290
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4063
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "mohdmahmodi/Spark-X2.6-4B-ONNX-WebGPU",
+    "revision": "02ffadffdd28aa89347e6ab22ea6cf066241a5bf",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 185623,
+        "sha256": "8690b520e7c04975ca2e7ff4a07cec3376d2c3eba07c4bbedadb2973abc1875d"
+      },
+      {
+        "path": "config.json",
+        "size": 2054
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 10115786
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 6866
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1893029120,
+        "sha256": "26a2e7a5f7d0c1ec0d28778d2eaf568a208f8d88d2bcf9a42e7f8aeffb258151"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_1",
+        "size": 1152259840,
+        "sha256": "01f0ee107d0e07e2a571f2ba0dd5a9e1daadbc0d8d9e12f1e4ce1978b8bdc306"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 281
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "mrfakename/novel-humanize-4b-ONNX",
+    "revision": "308e59fb4b652f16d21a0ab941e8485c3f5f5264",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 425697,
+        "sha256": "8147821399da78b4f814e40cea9b0f9309c52c0579208e8dffa602b5fcb1a59d"
+      },
+      {
+        "path": "config.json",
+        "size": 1827
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117040
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 10424
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 1997847552,
+        "sha256": "d431f7e2290e907432b7284bf38a6770b3f6b07cea4345834eda2aedebacc763"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_1",
+        "size": 275558400,
+        "sha256": "d6a8724a3fc26bd7e8ff389be038f8f071854de1d4c62539ba93d22294b3c5da"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 213
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4168
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen2.5-0.5B",
+    "revision": "bae5ceaee026f0d0592858b2bd27645a06f19c42",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 786156820,
+        "sha256": "cc3aaec9806133b0613d418646a182fe9ef60b55661269a26c956f747faa9cfc"
+      },
+      {
+        "path": "config.json",
+        "size": 691
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 7031673
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7229
+      },
+      {
+        "path": "generation_config.json",
+        "size": 117
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "AnirudhSomadas/living-cv-smollm2-v4",
+    "revision": "28c386769038823d11be0662fd34ffad462a44a0",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 386942194,
+        "sha256": "bf57cf1f60b98a7810e8bc23bd68fd12d1167ad5c52d3daee5b13693bef9a633"
+      },
+      {
+        "path": "config.json",
+        "size": 863
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3522656
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3794
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 368
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/llama2.c-stories42M",
+    "revision": "be9e05cce52ef2a4615026726bddb12639d541f5",
+    "files": [
+      {
+        "path": "onnx/decoder_model_merged_q4.onnx",
+        "size": 82331873,
+        "sha256": "25cede0887dbe93301c002cbccdaf594e9a102b8e9655a1abef66a10beb23a4e"
+      },
+      {
+        "path": "config.json",
+        "size": 597
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1842767
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 825
+      },
+      {
+        "path": "generation_config.json",
+        "size": 111
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Llama-3.2-3B-Instruct-ONNX",
+    "revision": "20a709c49b57c1bbd761a54344a8b5eb5ad8939c",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 259880,
+        "sha256": "06366bfcd5c1cc2580b2a602b3628b512d3c7404987508e3b4fb7550e820f0ba"
+      },
+      {
+        "path": "config.json",
+        "size": 1162
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11574638,
+        "sha256": "3a223ade375cc1d13b04e897ce1d36a04f50140e1ba3d107021ea68d4b5e614c"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 55306
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 2094051328,
+        "sha256": "1e8bde953a04cc6fd5d6a046205b97b6d69e556d34675592f87d17f176ea5245"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_1",
+        "size": 1311375360,
+        "sha256": "0d8666d2aa4678fd8b6e427b11147792368bbac1bbcc28ecc454203e00d00509"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 218
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 3827
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "locriani/therapeutic-register-qwen3-1.7b-onnx",
+    "revision": "a4981d0769e04feb3249f9ce304a11f6bbc302af",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1303455906,
+        "sha256": "bc2cf440f1cee97658ff4e1237f156401b81db94e4e8b29954e9d0631be31cd7"
+      },
+      {
+        "path": "config.json",
+        "size": 1493
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422650,
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 5053
+      },
+      {
+        "path": "generation_config.json",
+        "size": 139
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4171
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "mohdmahmodi/Spark-X2.6-1.7B-ONNX-WebGPU",
+    "revision": "fda6533f2fd90264a0b9df86167be1a230130d90",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 156366,
+        "sha256": "57e8fde2b7d9f73b4bbf516ddbefa4a0104355444598582014d593eeaae69b34"
+      },
+      {
+        "path": "config.json",
+        "size": 1849
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 10115786
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 6866
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1335492608,
+        "sha256": "99f454055745fa10ede0773e8cea9e85c64b54e9926c40951b6b7f1e6b71f44b"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 281
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "alkasima/Hakkillo-135M-v0.1-ONNX",
+    "revision": "ee52b42d81b3f6ed9cf7dce2a6d93957d03b670c",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "size": 136571771,
+        "sha256": "d55c8ce6a4ee1958b714341d84df77a773d535720337ae7a6fb7e326b97c9d4c"
+      },
+      {
+        "path": "config.json",
+        "size": 967
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3522656
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3949
+      },
+      {
+        "path": "generation_config.json",
+        "size": 139
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 373
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "flowlabadmin/flowlab-resume-0.5b",
+    "revision": "0976e7cb588f9729b07c4e4df4930dbeeb5f132a",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 446887099,
+        "sha256": "6ce93f022855dbfe094f67bb734da31e104370ca78071893040ad17bbf6ce2f3"
+      },
+      {
+        "path": "config.json",
+        "size": 1226
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11421892,
+        "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3342
+      },
+      {
+        "path": "generation_config.json",
+        "size": 242
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/tiny-random-olmo-hf",
+    "revision": "e94dbc17e5acb99f0e3b00b51f8255edae2bd890",
+    "files": [
+      {
+        "path": "onnx/model.onnx",
+        "size": 26208069,
+        "sha256": "e89f4f307c02466cac5846d4246b1cdf9d4767fd7124414cc0d1fb685242b808"
+      },
+      {
+        "path": "config.json",
+        "size": 687
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3565678
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 5372
+      },
+      {
+        "path": "generation_config.json",
+        "size": 111
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/gemma-3-1b-it-ONNX-GQA",
+    "revision": "d8ea201246f6ce6f94e4dbb1d8354bdd1d6732a0",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 347363,
+        "sha256": "69686023e5892376e38fcbcdd0c77af432c55b3bcd03aee6d561bd1f04507da0"
+      },
+      {
+        "path": "config.json",
+        "size": 1975
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 20323013,
+        "sha256": "55da1312bdf1d7d8fe8d9d1b3eed04086261149e6034e0ac3f8c633b67f5aac8"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 2327
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 859106816,
+        "sha256": "c2370070be257a98d50e17d81be13e18304c39e7e6d9d1416f8f883681d2a17b"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 244
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 1532
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen2.5-Coder-3B-Instruct",
+    "revision": "0e076a9c5291f8c74b3ce1558f21336b18f94739",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1098040858,
+        "sha256": "cf4854a472f6a7b800a1a9967d8a6faa5dd451fb4b012ac8c5712daf2959610e"
+      },
+      {
+        "path": "config.json",
+        "size": 910
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7849
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 2093154304,
+        "sha256": "cd6ce254e9d59e14e015fbb9725d018c8d8bda3588abe72c31f4bb5e2aefa68b"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 243
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "PeytonT/SimulateAnything-Gemma-3-1B-v2",
+    "revision": "64f476784dfda84e9b3165f8f578c06c99de028f",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1553341,
+        "sha256": "51aa5534fb21f77719fd91c96523333f993ddbed3f00891e46c6a0c8360cc038"
+      },
+      {
+        "path": "config.json",
+        "size": 1736
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 33384568,
+        "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 1158484
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 814125568,
+        "sha256": "537655f243c98c576e1f556802cbd4df412f71e363375622a22e81e634eb873c"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 210
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 1532
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/SmolLM2-360M-ONNX",
+    "revision": "539c1088be2dcd673c39059d25a6bc4aec625504",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 386495938,
+        "sha256": "86d92ade1c30419ed0c081a674bb969eef81bc70725906cabc9eb1148f968ac2"
+      },
+      {
+        "path": "config.json",
+        "size": 816
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3522656
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3688
+      },
+      {
+        "path": "generation_config.json",
+        "size": 111
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "locriani/qwen3-1.7b-base-onnx",
+    "revision": "c62baf3698c826b42f786d083284eabd0653d22e",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1303455906,
+        "sha256": "15f222db81e34b250dde5426cb2cf70e21a36a2e7f4ef3d4c322e64cf1304b4c"
+      },
+      {
+        "path": "config.json",
+        "size": 1411
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422650,
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 5053
+      },
+      {
+        "path": "generation_config.json",
+        "size": 139
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "saigyo-hoshi/smollm2-135m-attn-onnx",
+    "revision": "ce245fc0ed31a397d18b4be903cc8ccd823b2538",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "size": 262814164,
+        "sha256": "b61a8583f86c1bb70f49b4cd8440333acd240f43f411736a583f04e9cb56aef6"
+      },
+      {
+        "path": "config.json",
+        "size": 861
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2104556
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3764
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "PeytonT/SimulateAnything-Gemma-3-1B-v1",
+    "revision": "291e9c548c53dbbb7f1dd309b1fd9c53baa4d8bb",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1553341,
+        "sha256": "51aa5534fb21f77719fd91c96523333f993ddbed3f00891e46c6a0c8360cc038"
+      },
+      {
+        "path": "config.json",
+        "size": 1736
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 33384568,
+        "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 1158484
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 814125568,
+        "sha256": "dcaa10adee4967de787ab59498275ed9fe9a7d15dee5ec5fce53d8dc0f2f244b"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 210
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 1532
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/TinyLlama-1.1B-Chat-v1.0",
+    "revision": "2d31d778084d99c2f58d14adfaa7a27f100d9391",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 909644834,
+        "sha256": "0109955fadcc839cb6c4ffd7ab3818cbc078d13a5c20ed6373a24cba333b20ca"
+      },
+      {
+        "path": "config.json",
+        "size": 835
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1842767
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 1340
+      },
+      {
+        "path": "generation_config.json",
+        "size": 124
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "microsoft/Phi-3-mini-4k-instruct-onnx-web",
+    "revision": "80a2792f5bf861528ce9b449b3230f1bd3fdc759",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1059602332,
+        "sha256": "16b8e5d28a757c37bbfa7d9420fd094c0c20e3615ca3c203b5b9501015045c8f"
+      },
+      {
+        "path": "config.json",
+        "size": 952
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1937870
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3299
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1663524864,
+        "sha256": "41d30b87f06b52e6b24c4e2e65a6a14e5c9fb5bc6f495fac17b19c6bc7875ff5"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 183
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen3-0.6B-Instruct-ONNX",
+    "revision": "54250909aca286a05b9d013c8af7a21859ee6ead",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 996522744,
+        "sha256": "a1efc0c2ec91473bcd8cd27b2a25d50452252eac5a5d582722cbdc7d8e11f13d"
+      },
+      {
+        "path": "config.json",
+        "size": 1359
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 5404
+      },
+      {
+        "path": "generation_config.json",
+        "size": 214
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 3645
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "researchase/rs-quickbuild-smollm2-360m",
+    "revision": "75ef03603913c9304a2df624952806d2a102cb88",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 275077877,
+        "sha256": "c686a801966df601db5d44b5e5d5e2ac5daf18eb46099145f1534aef2a41cb66"
+      },
+      {
+        "path": "config.json",
+        "size": 891
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3523030
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 453
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 368
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/SmolLM2-135M-Instruct-ONNX-GQA",
+    "revision": "4622e1d79184ea906d69dc88fca479db019fa32a",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 182067503,
+        "sha256": "b19a03c0ab50846fe5f44ee6b4e547429c8d68deaf6290cbae88a94fdf550b67"
+      },
+      {
+        "path": "config.json",
+        "size": 936
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2053526
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3794
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/tamillama_tiny_30m",
+    "revision": "aa026039d4e7ab2f50fbfa83165e1c0e1de8a39a",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 47979892,
+        "sha256": "e2582231021aca886421b10a90bff50c233fb77a06f4afa7ff0fd201472149aa"
+      },
+      {
+        "path": "config.json",
+        "size": 631
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3074908
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 731
+      },
+      {
+        "path": "generation_config.json",
+        "size": 159
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/SmolLM-135M-Instruct-ONNX",
+    "revision": "7e78273381b84cc2dae12daceb53552c8b115eef",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 180581125,
+        "sha256": "c1b8b0986272feb946d8afabdfcfe07ca27da00137c7ca55555d3c14a32a5af8"
+      },
+      {
+        "path": "config.json",
+        "size": 789
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3522656
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3620
+      },
+      {
+        "path": "generation_config.json",
+        "size": 156
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/llama-68m",
+    "revision": "1fb7da2165a2061ec623ee444f9cd82fe56dd06b",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 126641101,
+        "sha256": "37dfaec0d2a1ab7323eb2577a7affa07596a1bc46eafd794724bc00dd72ac4b7"
+      },
+      {
+        "path": "config.json",
+        "size": 609
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1842767
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 844
+      },
+      {
+        "path": "generation_config.json",
+        "size": 137
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "dqy08/Qwen3-0.6B-Base-ONNX",
+    "revision": "058d94c52c56c34f13c35b2c221d0305760b18a1",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 996522547,
+        "sha256": "d2aae02192ac277a15b96ff8d3094e03df211de8dcfd10d312ba0546db165a6f"
+      },
+      {
+        "path": "config.json",
+        "size": 1359
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 5407
+      },
+      {
+        "path": "generation_config.json",
+        "size": 117
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "brunuu/RAM_Altman_GPT",
+    "revision": "2e8ef07b44cc798c73132417da354d0c1a1ac913",
+    "files": [
+      {
+        "path": "onnx/model.onnx",
+        "size": 513308,
+        "sha256": "bab1cb92facbd7c9ee58b91639e3f4556649c3806559caa41078844dadd662bc"
+      },
+      {
+        "path": "config.json",
+        "size": 778
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 29155
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 551
+      },
+      {
+        "path": "generation_config.json",
+        "size": 117
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 270
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "ikarth/openpd-gpt2-v0",
+    "revision": "920d2af8e00a288e99fe4040d5f2b31e50346d8b",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "size": 164050985,
+        "sha256": "9344af23fbfacbd9528c2d998064080eb5c54189db6f9eb87ca6126b17243c1f"
+      },
+      {
+        "path": "config.json",
+        "size": 832
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3557680
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 315
+      },
+      {
+        "path": "generation_config.json",
+        "size": 197
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Phi-3.5-mini-instruct-onnx-web",
+    "revision": "1a2c0e4b2eb1a872716fdc50b100617499739a73",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 220452346,
+        "sha256": "1e1119b8d3fa1adaaad4abaf0c0405dec377054948440e02dd6837d18d2a920d"
+      },
+      {
+        "path": "config.json",
+        "size": 3479
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1844408
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3984
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 2097020928,
+        "sha256": "b6dfb3069b717b518266dd58cb8e794bc0712fbc46e1737aef99cd8875302cf0"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 195
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "researchase/rs-blender-build-smollm2-360m",
+    "revision": "8f23243afb1e66f80e0b813a7361a8f7d3b472fe",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 275077877,
+        "sha256": "c28287dc7f9d6a77a004e27996d852be504e07e75ec3f84b0bf59a26b2057ac1"
+      },
+      {
+        "path": "config.json",
+        "size": 891
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3523030
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 453
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 368
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "rnnandi/jeradf-turn-detector-qwen2.5-BN-v1-fullturn-noreview-ONNX",
+    "revision": "b8e72e9ffb9e864925a119018ad58557c1807f34",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 618458997,
+        "sha256": "14403da8ec6a8b0aa55d3a162ef554190b1990b63a14557eaba7052bd0bb8465"
+      },
+      {
+        "path": "config.json",
+        "size": 804
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422710,
+        "sha256": "1a8d09ad8dd1d1b8766ee835b6b99d566bb66bf31722ef56df549421d040a4ea"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 5181
+      },
+      {
+        "path": "generation_config.json",
+        "size": 242
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Xenova/Phi-3-mini-4k-instruct",
+    "revision": "3f18224da40fced477a058a51081e40c28bd0434",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1059602332,
+        "sha256": "16b8e5d28a757c37bbfa7d9420fd094c0c20e3615ca3c203b5b9501015045c8f"
+      },
+      {
+        "path": "config.json",
+        "size": 877
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1844409
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3169
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1663524864,
+        "sha256": "41d30b87f06b52e6b24c4e2e65a6a14e5c9fb5bc6f495fac17b19c6bc7875ff5"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 172
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/functiongemma-270m-it-ONNX",
+    "revision": "610524a6c45ac47ad9ffd8138c7b9e440fcfe0ee",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 430147,
+        "sha256": "f3f12f387ee22d2b8c1b308bb6b2967ceb7c3466688950c5d7ccee29620ecede"
+      },
+      {
+        "path": "config.json",
+        "size": 1729
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 20316979,
+        "sha256": "69fde4ada54844b6a7b94494e97f93c581c80cc6610c87e7b45d223077542169"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 15855
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 801090048,
+        "sha256": "0d717b24f73233099ff714cd75abf8990fbb17ef1c75bd026a629800d3e3e3ec"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 210
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 13792
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Valnivo-labs/valnivo-copilot-1",
+    "revision": "528323ff879926c56b6f4d89d8c69331a25bcf26",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1102174,
+        "sha256": "41fa48f4cd8892ad833a620dfa79a7ea874cf18fd3baf97f7bbbaa22b80ef210"
+      },
+      {
+        "path": "config.json",
+        "size": 809
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 7031673
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7306
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 208232448,
+        "sha256": "b5147f32c52d52245e4acb4a8a235d9cb30032794311399c64ac1cf03fe12509"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_1",
+        "size": 209584128,
+        "sha256": "6d96b47812e7308d7b266f135d45aedce53a53d90de3edb3a5ac8fe4a7c2f0a0"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_2",
+        "size": 205012992,
+        "sha256": "128153aa563c5657ee6993aa46d3d533d280ad94aa57f06b5b08085a46d3d823"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_3",
+        "size": 204718080,
+        "sha256": "8c8736617309705584bf8c0be76c4141ceff3b348395ebffef7ff58f84527004"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_4",
+        "size": 181391360,
+        "sha256": "b05cb7911e198daba3c21a5b51eb6921ac2e135685c805e1385bac62d3e50134"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_5",
+        "size": 155586560,
+        "sha256": "48ccdc84e8e58139102c5c5a098b13329b7acb8326dd0724535c8003468cf26d"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_6",
+        "size": 155586560,
+        "sha256": "90bea8d37f5237aaf38352257a6a706ef49a0a0386e83683572d8d90aba6a848"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_7",
+        "size": 155586560,
+        "sha256": "9da7d1fc4f0dc9f35d5b4cece03a917e318ac65e68ffa999b1fa9aaa4e568f60"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_8",
+        "size": 155578368,
+        "sha256": "abf9af85050e5201814b7202833f74a5ce41de160fe87ab976a63af8c4df7c77"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_9",
+        "size": 155578368,
+        "sha256": "a19e9c043486de88a97004c7ec1e09d6e19a53352a19824054c806ccdad613ae"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 242
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen3-0.6B-DQ-ONNX",
+    "revision": "5be3319ebc6661c3324182fab915a95d6b40c183",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 64238474,
+        "sha256": "e020dd2bd158459e12296648fe73b6ec92c15a2cd83da5487f1efdf42c3d1b52"
+      },
+      {
+        "path": "config.json",
+        "size": 983
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 10425
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 291272704,
+        "sha256": "2705201c0bc9a7b11e31c3354644f99d274e266272870045d61e7410966a88e5"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Mike0021/MiniCPM5-2B-ONNX",
+    "revision": "04a6c49fcba3a65a0351c92644c3a7e9d4343059",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 318519,
+        "sha256": "d83a86b8ae2566b5bdde23fae366f94a35383f3aefdf3300f138e6dde4ad9d57"
+      },
+      {
+        "path": "config.json",
+        "size": 822
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9894271
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 102804
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 265703424,
+        "sha256": "57ad7c0aef4bdb7ea57ae34f5f2327b88de701c65b52a45b5dc94ff9af1bb985"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_1",
+        "size": 265420800,
+        "sha256": "19e766345e32a1f1162ab1d418583d94643c01c5ea89b4160c1e68afeca5cfe4"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_2",
+        "size": 265420800,
+        "sha256": "a83508febe793e70a5c2ce13d7fe029ee5116f33d69863c75a17343caf72ca56"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_3",
+        "size": 265420800,
+        "sha256": "5d5e46728e6101139e5e8527a0d192a5552393d74f6075f7ffee28fd5881ef0b"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_4",
+        "size": 237109248,
+        "sha256": "62fe730b14bc33fce8fafa4797b43579abc9b366ec30fb966ba9daad8243be5a"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_5",
+        "size": 267386880,
+        "sha256": "87c6ba0cd37a3bbbbcba46f33a4adf44214ad9d06854e6cd49e67a03769c1df1"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_6",
+        "size": 267386880,
+        "sha256": "1b054f4046373d1a4f8c4a70421472e4f6b8fc419151e6911ffe33f8614bb77c"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 213
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 8154
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "hmwri/japanese-300m-base-onnx",
+    "revision": "97b357af2bdaa5039bb96b6cb9f7f6b4de4a38ff",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 286839850,
+        "sha256": "5b8b9e9bc8735d1cb84f1ef2de7fa0ed875362afa391f6a4c306d37ca97c8461"
+      },
+      {
+        "path": "config.json",
+        "size": 890
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2491149
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 267
+      },
+      {
+        "path": "generation_config.json",
+        "size": 153
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "zuu007/gpt2-from-scratch-chat",
+    "revision": "6d1561390954cbb62ef6e3d3c9c6c1a2bbfb8b02",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "size": 125868459,
+        "sha256": "6879c756d6f653156e44a9121308fe029b0a6721b514c822f9f6f45d084a6c23"
+      },
+      {
+        "path": "config.json",
+        "size": 551
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 1355256
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 26
+      },
+      {
+        "path": "generation_config.json",
+        "size": 55
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/turn-detector-GQA-ONNX",
+    "revision": "ba1c260156c42fd1c77030329733a1dec75d47ba",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 182004395,
+        "sha256": "999a7dc25393dca6c1f9e4dd4fa9720837e0bb78c0f4548018c67338040d9938"
+      },
+      {
+        "path": "config.json",
+        "size": 912
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3523029
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 3915
+      },
+      {
+        "path": "generation_config.json",
+        "size": 111
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/llm-jp-3-150m-instruct2-ONNX",
+    "revision": "48da01c96fc4aaeaac51ce804883e203b041861d",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 267587201,
+        "sha256": "7275715944f5a44580ea577b8faac9f515d8abf13de914eecd2b113300b79e66"
+      },
+      {
+        "path": "config.json",
+        "size": 763
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 6409995
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 2393
+      },
+      {
+        "path": "generation_config.json",
+        "size": 111
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen2.5-0.5B-Instruct-abliterated-ONNX",
+    "revision": "5ac007ab3111a4aeeeddcb1919a3ca69ece3dfd1",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 769164744,
+        "sha256": "e264e14ff2b539a99a9c713822c0d370775cca9f9f85f7901fa50373e9deb338"
+      },
+      {
+        "path": "config.json",
+        "size": 788
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7879
+      },
+      {
+        "path": "generation_config.json",
+        "size": 242
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "eduardoworrel/Qwen3-0.6B-ContractNLI-CLINC-SIB-ONNX-transformersjs-S1S2",
+    "revision": "e1aa5238f38541e506557a53c9da9f2387db9154",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 294014,
+        "sha256": "300141ed78aa841c2edc6c945d0b774f76e82b1fdc1ca1a850ef901ccc8ce40f"
+      },
+      {
+        "path": "config.json",
+        "size": 789
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422650,
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 692
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 345858048,
+        "sha256": "0ef726a98424c2d8bbd46688b1fac3558635e753e927773b53d5baa0d0277239"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 239
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4168
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "eduardoworrel/Qwen3-1.7B-ContractNLI-CLINC-SIB-ONNX-transformersjs-S1S2",
+    "revision": "7364a0acd26e449ffc6fc1fcc02ecec6499727b0",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 295257,
+        "sha256": "bfe85ce469f4fda8a206c8bb1c11eb8f3a35f8bcf970f29ce71bbdb707fe8360"
+      },
+      {
+        "path": "config.json",
+        "size": 789
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422650,
+        "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 692
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 978487296,
+        "sha256": "8957a5cbef1fc25ee37b56f91a9b817601622ed770a2c93c9175893dedc721d2"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 239
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4168
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "nenuadrian/mvGPT",
+    "revision": "e74ff5b87b7d9eaf6cc3b04550bfbf5680e550bb",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "size": 92287901,
+        "sha256": "461bb9b0cf0c494b47be0065f54b74fb2e9e93df659a86f42045a5c1905d110e"
+      },
+      {
+        "path": "config.json",
+        "size": 777
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 555105
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 645
+      },
+      {
+        "path": "generation_config.json",
+        "size": 141
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "OpenMed/MedPsy-1.7B-ONNX",
+    "revision": "72ed9f78ecb7ef0a32f3bc44e5f5882acfec6b44",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 343480,
+        "sha256": "a092afa482049961d1d11e1d906430b9a099d268e94eb1942628e3416fd410f8"
+      },
+      {
+        "path": "config.json",
+        "size": 1478
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 10559
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1435435008,
+        "sha256": "63897d7d593ff108a95d34416e18d21002f267b2cd61f1a609259bc5437c8ec4"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 243
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4297
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "OpenMed/MedPsy-4B-ONNX",
+    "revision": "7f77ae1cb21c8ebd02f945fa7f26c641b9e0196c",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 441265,
+        "sha256": "aadae2c876bf9b8687cb8f3ffd3aacbbf2bb792423a7c39b45e1a5c5c6b987e1"
+      },
+      {
+        "path": "config.json",
+        "size": 1655
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 10559
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 2137366528,
+        "sha256": "900050b08e562988496c6b0666c0ec61fd257f497bd3a6c2eeabffcd89746811"
+      },
+      {
+        "path": "onnx/model_q4.onnx_data_1",
+        "size": 1152040960,
+        "sha256": "57b05faa9e5905a51d368148ee653e7f768c184eaf7ab164b8c471d9d705db9a"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 243
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4297
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "JasonYANG170/Qwen2.5-0.5B-Instruct-ONNX",
+    "revision": "9b28e5a16a4915c7d337fdd6de4c610dd3829ffb",
+    "files": [
+      {
+        "path": "onnx/model_fp16.onnx",
+        "size": 1299877063,
+        "sha256": "f02d3c9273cf958f076818e3ecdd13bbacdc0e4aad7370744eb34bf4b5140d85"
+      },
+      {
+        "path": "config.json",
+        "size": 1542
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7878
+      },
+      {
+        "path": "generation_config.json",
+        "size": 256
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 2561
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "eduardoworrel/SmolLM3-3B-ContractNLI-CLINC-SIB-ONNX-transformersjs-S1S2",
+    "revision": "c25888c46b6c61150e58550b557c05b7aeffd13b",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 262225,
+        "sha256": "d6fbc49110338fe8a3e6038bb447c9600e8484a7c169ce1e25a66a6d928132e0"
+      },
+      {
+        "path": "config.json",
+        "size": 1826
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 17208819,
+        "sha256": "7b6a500b662a34eb3f0374db856ba4ad7de4c81040571d78dc0d357238930005"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 354
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 1746735104,
+        "sha256": "cf4b823095504e7c517857ae86dd7ad681547ab6ccccf4176bfac251c8677a51"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 182
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 5598
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/ZR1-1.5B-ONNX",
+    "revision": "9bd668e13c9d1d1528c1ad625319f4f22d1134db",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1966157066,
+        "sha256": "11ae33078e4b0e88e973080f248d6f73a31e5c79ed875335fc337b2a47452b8b"
+      },
+      {
+        "path": "config.json",
+        "size": 1000
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117072
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7186
+      },
+      {
+        "path": "generation_config.json",
+        "size": 181
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "vasishath/golf-finetuned-agent-ONNX",
+    "revision": "2a20cf4c4fb8c4e9c015e6ef2d88d908dd541ec2",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 274294,
+        "sha256": "9a8241e74a4f822b1ea709bde21202a6b8ecd117fa0887b91b80c22d27d073c4"
+      },
+      {
+        "path": "config.json",
+        "size": 726
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 9732
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 488364032,
+        "sha256": "fcae4fe04398b33a3054d005a3f296af291b97db71c240205b38a65673426f2e"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 239
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/tinybrainbot-10m-v2-base-ONNX",
+    "revision": "40ceaab8c97a1aea49655bcf3c8ebecef52760e7",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 10912423,
+        "sha256": "0d919272320d99d799e5f05f628491c900b945f67b34f0978d39d11450cb1e5d"
+      },
+      {
+        "path": "config.json",
+        "size": 669
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 264564
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 2052
+      },
+      {
+        "path": "generation_config.json",
+        "size": 69
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/Qwen1.5-0.5B-Chat-ONNX",
+    "revision": "6d413dd9a252749e0760902c93331e3e4e65b73c",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 816038594,
+        "sha256": "0e8ce9bb36b10a78989625663b9cd2888529320214577eced3789f457a6364ee"
+      },
+      {
+        "path": "config.json",
+        "size": 769
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11418266,
+        "sha256": "bcfe42da0a4497e8b2b172c1f9f4ec423a46dc12907f4349c55025f670422ba9"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 1329
+      },
+      {
+        "path": "generation_config.json",
+        "size": 205
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "CaptainStefanov/ostroumnici-bg-128m",
+    "revision": "862c3facc9f13a7a3e6c3ff6593303d64be27c8f",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "size": 129265624,
+        "sha256": "cf94b684a0de1659ae11e0377bf0b9c9760ab0d18102a02380787af3b7997f41"
+      },
+      {
+        "path": "config.json",
+        "size": 910
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3279134
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 6701
+      },
+      {
+        "path": "generation_config.json",
+        "size": 69
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 183
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "mohsenvand/savant-4b-preview",
+    "revision": "41b273e33a2251204da47c002f660bb57f173dfc",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 59786005,
+        "sha256": "30574daea559b5ff6862ca9a726e5ed0dc808a82f565c6f924924c4c373dd564"
+      },
+      {
+        "path": "config.json",
+        "size": 1728
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 9732
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 1999831040,
+        "sha256": "36e6b337bbf7a34aace560e7f4fcb1fb241319e7ac0ed8db3bbd1d038eae1c38"
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data_1",
+        "size": 1268776960,
+        "sha256": "0c14362d932dc4f584faaa1c12406707e80742fe3a65e4019cde8659d6a9ee42"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 125
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 4168
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "HuggingFaceTB/SmolLM3-3B-ONNX",
+    "revision": "583cadea149c60c0a737786f61ace5775e165d99",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 300023,
+        "sha256": "bbb931d4f86cd3159af7de66a591b2263acccf80eb938c05dd89fff22baf051d"
+      },
+      {
+        "path": "config.json",
+        "size": 2056
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11574059,
+        "sha256": "900d675a509dc23ad4df99adc7e70f83bab6e981578e2263362744e1cfac4ca2"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 56919
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 2842501120,
+        "sha256": "0f0210cbef6a3eea54d19adff2d25e1626bce4ae5f22c34b9bd3067b1417a488"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 182
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 5575
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "kimrahui/parking-gemma-270m-v2-onnx",
+    "revision": "afc45aac5bc60ca94156c985c66ffdcb29755be0",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 239370,
+        "sha256": "ee5cf311f3d36a043a59007d76bb959ee6fa49fcb52afe16b789257159d3b047"
+      },
+      {
+        "path": "config.json",
+        "size": 1513
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 20323106,
+        "sha256": "2498e3e627f26b464bd39d53b530af6be5b474f72e1079256038967699c422b1"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 1158469
+      },
+      {
+        "path": "onnx/model_q4.onnx_data",
+        "size": 801090048,
+        "sha256": "a3c76c22cdfd0172127d818de5b59ba4da8c8e534a59d43761a3239eef672e75"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 168
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 1532
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "kimrahui/parking-gemma-270m-v2-ko-onnx",
+    "revision": "ff76bc40ea035d1b1b6c1e08beb2770d56c13d41",
+    "files": [
+      {
+        "path": "onnx/model_fp16.onnx",
+        "size": 258069,
+        "sha256": "55428bb58a483796384318ce78eef5880c9b6e8b61f0f00e292edbeb0c148cbb"
+      },
+      {
+        "path": "config.json",
+        "size": 1512
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 3109578
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 40134
+      },
+      {
+        "path": "onnx/model_fp16.onnx_data",
+        "size": 299437056,
+        "sha256": "c2bc3e2efba79729d718f62a43f13a563866db265016440789fb51d5a6957349"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 167
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "onnx-community/tinybrainbot-100m-v5-base-ONNX",
+    "revision": "ecc599c1a43e082cbc8dca1f3e2a19af35b29b09",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 161434384,
+        "sha256": "8a1028d0c2a7c412e9541fefe262b2a19f782bd8bc5a5727ae2a4bf74e2a6dd8"
+      },
+      {
+        "path": "config.json",
+        "size": 708
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 4166971
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 2984
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 177
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "av-codes/Supra-50M-Instruct-ONNX",
+    "revision": "128c407cb55459c790d9c0b6787cf3df7f1ebfd9",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "size": 52617323,
+        "sha256": "ab9f05ffeb6c1aaf946312cc6cff1aec00d9bf977c7ee6983f7d0751f6efd242"
+      },
+      {
+        "path": "config.json",
+        "size": 766
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 2268112
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 757
+      },
+      {
+        "path": "generation_config.json",
+        "size": 132
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "maximedubourg/regex-sft-qwen3-0.6b-onnx",
+    "revision": "8aef944a7e1c2599bb4668a5f35796f6e716fe35",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 1357406,
+        "sha256": "50dac2025f0c5b4f5fbe897037e65d94e3d7f883b6fbc7a847ebc7eddd66a111"
+      },
+      {
+        "path": "config.json",
+        "size": 1577
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 9732
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 650192896,
+        "sha256": "36f30b209d4b44873dc3bae16209b8f057d358639b348e1d550886de82b40ce3"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 214
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "tixiren/MiniCPM5-2B-ONNX",
+    "revision": "fae1e5201402c0778386122944af3fc0bd5e161b",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 317146,
+        "sha256": "88b2426e28667da0244e750be49124717c5c16274a564891850483f2f95d152a"
+      },
+      {
+        "path": "config.json",
+        "size": 887
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9894271
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 94391
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 1833848832,
+        "sha256": "278c8c29c454cf0f3bd805dfb08a1a7f0d30774859998d41a911eba426c674bc"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 213
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 5435
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "sirsqm/seger-qwen2.5-1.5b-onnx",
+    "revision": "a69000aaec0340375ccc7834d60c80739d7eedd4",
+    "files": [
+      {
+        "path": "onnx/model_q4.onnx",
+        "size": 1900133560,
+        "sha256": "983414802f9722f560d70f8ccc8fb2e69bea8f5d6bcfcc7d9ba4d9a168c6f942"
+      },
+      {
+        "path": "config.json",
+        "size": 770
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7306
+      },
+      {
+        "path": "generation_config.json",
+        "size": 242
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "switchboardllm/switchboard-router-0.5b-ONNX",
+    "revision": "28e693e3b08b016f7c1478a02f21da65ba4616d0",
+    "files": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "size": 659768332,
+        "sha256": "64a8f5175013bed24312b0e4a60400cb5efac9564d36ca1f7ae1c02179bb6c01"
+      },
+      {
+        "path": "config.json",
+        "size": 1287
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 7542
+      },
+      {
+        "path": "generation_config.json",
+        "size": 256
+      },
+      {
+        "path": "chat_template.jinja",
+        "size": 2561
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "adapter": "onnx-chat",
+    "repo": "Agentic-Company/Qwen3-1.7B-ONNX-external-data",
+    "revision": "893b6b7be925097bef6c6a7832cafc9f896cd4da",
+    "files": [
+      {
+        "path": "onnx/model_q4f16.onnx",
+        "size": 328598,
+        "sha256": "6f557d749389be0915654c74743455fe50475473a95743bd6c70db4539a3a673"
+      },
+      {
+        "path": "config.json",
+        "size": 1006
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 9117040
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 10369
+      },
+      {
+        "path": "onnx/model_q4f16.onnx_data",
+        "size": 1425772544,
+        "sha256": "be35d3a5656cd1c9f19bd9768c7c451805db1b16326ede9e2c78d30db7684146"
+      },
+      {
+        "path": "generation_config.json",
+        "size": 219
+      }
+    ]
+  }
+]
