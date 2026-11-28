@@ -2,6 +2,13 @@
   "name": "@p2arthur/webinference-sdk",
   "version": "0.1.0",
   "description": "Inspect and run browser-ready Hugging Face models for chat, image generation, and text classification.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/p2arthur/webinference-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/p2arthur/webinference-sdk/issues"
+  },
   "type": "module",
   "exports": {
     ".": {
