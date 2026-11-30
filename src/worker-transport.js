@@ -29,7 +29,9 @@ export function createWorkerTransport(worker, repo) {
     if (!request) return
     if (data.type === 'error' || data.type === 'generation-error') {
       const code = request.operation === 'openModel' ? 'LOAD_FAILED' : 'INFERENCE_FAILED'
-      const error = new ModelError(code, data.message, { operation: request.operation, repo })
+      const error = new ModelError(code, data.message, {
+        operation: request.operation, repo, details: data.details, cause: data.cause,
+      })
       if (request.operation === 'openModel' || data.fatal) close(error)
       else request.reject(error)
       return

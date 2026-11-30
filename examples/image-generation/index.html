@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image generation | WebInference SDK</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header><a href="../">WebInference SDK / Examples</a></header>
+  <main>
+    <h1>Image generation</h1>
+    <p class="lead">Generate a 512 × 512 PNG with SD-Turbo. The catalog export uses about 2.51 GB of model files.</p>
+    <div class="workspace">
+      <form>
+        <label>Prompt <textarea id="prompt" rows="4" required>A red lighthouse on a rocky Pacific coast at sunrise, documentary photograph</textarea></label>
+        <label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" required value="42"></label>
+        <label>Model folder (optional) <input id="folder" type="file" webkitdirectory aria-describedby="folder-hint">
+          <span class="hint" id="folder-hint">Reuse an SD-Turbo export with its CLIP tokenizer, or leave empty to use Hugging Face.</span>
+        </label>
+        <div class="actions">
+          <button type="submit">Generate image</button>
+          <button type="button" data-cancel disabled>Cancel</button>
+        </div>
+        <p class="status" role="status"></p>
+      </form>
+      <section class="result" aria-labelledby="output">
+        <h2 id="output">Image</h2>
+        <p class="empty">The PNG will appear here after generation.</p>
+        <figure hidden>
+          <img alt="" width="512" height="512">
+          <figcaption><a download="webinference.png">Download PNG</a></figcaption>
+        </figure>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

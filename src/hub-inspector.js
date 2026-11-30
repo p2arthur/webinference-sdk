@@ -1,5 +1,5 @@
 import {
-  hubAsset, isRegistration, janusConfigSupported, janusFiles, layaConfigSupported, layaFiles,
+  expectedOnnxExternalFiles, hubAsset, isRegistration, janusConfigSupported, janusFiles, layaConfigSupported, layaFiles,
   onnxChatConfigSupported, onnxChatExternalFiles, onnxChatFiles, onnxChatVariant,
   turboFiles, turboRepo, validAssetPath, validRepo,
 } from './model-registry.js'
@@ -148,12 +148,7 @@ async function inspectTarget(target, signal) {
             result.issues.push(`The external weight files for ${graph} are incomplete.`)
             continue
           }
-          const settings = config['transformers.js_config']?.use_external_data_format
-          const file = graph.split('/').at(-1)
-          const setting = typeof settings === 'object' && settings
-            ? settings[file] ?? settings[onnxChatVariant(graph).modelFile]
-            : settings
-          const expected = setting === true ? 1 : Number(setting) || 0
+          const expected = expectedOnnxExternalFiles(config, graph)
           if (external.length < expected) {
             result.verdict = 'Files missing'
             result.issues.push(`${graph} expects ${expected} external weight files. The repository lists ${external.length}.`)

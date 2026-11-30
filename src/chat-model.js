@@ -16,10 +16,24 @@ export function liteRtModel(registration) {
   }
   const { path, size, sha256 } = registration.files[0]
   return {
-    url: hubAsset(registration.repo, registration.revision, path),
+    url: registration.source === 'local' ? undefined : hubAsset(registration.repo, registration.revision, path),
     size,
+    path,
     sha256,
     contextTokens: gemmaContextByHash.get(sha256) ?? 1024,
     disableThinking: /gemma-4/i.test(registration.repo),
   }
+}
+
+export function chatSettings(contextLimit, requested) {
+  return {
+    requestedMaxOutputTokens: requested ?? OUTPUT_TOKENS,
+    effectiveMaxOutputTokens: requested === undefined
+      ? Math.min(OUTPUT_TOKENS, Math.max(1, Math.floor(contextLimit / 4)))
+      : Math.min(requested, Math.max(1, contextLimit - 1)),
+  }
+}
+
+export function chatPreface({ instructions, history = [] }) {
+  return [...(instructions ? [{ role: 'system', content: instructions }] : []), ...history]
 }

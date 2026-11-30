@@ -20,6 +20,8 @@ export const janusFiles = [
 ]
 export const turboRepo = 'schmuell/sd-turbo-ort-web'
 export const turboFiles = ['text_encoder/model.onnx', 'unet/model.onnx', 'vae_decoder/model.onnx']
+export const turboTokenizerFiles = ['tokenizer/tokenizer.json', 'tokenizer/tokenizer_config.json']
+export const localRepo = 'local/model'
 
 export const onnxChatFiles = ['config.json', 'tokenizer.json', 'tokenizer_config.json']
 const causalModelTypes = new Set([
@@ -49,6 +51,14 @@ export function onnxChatExternalFiles(path, files) {
   return expected.every((file) => data.includes(file)) ? expected : undefined
 }
 
+export function expectedOnnxExternalFiles(config, path) {
+  const settings = config['transformers.js_config']?.use_external_data_format
+  const setting = typeof settings === 'object' && settings
+    ? settings[path.split('/').at(-1)] ?? settings[onnxChatVariant(path).modelFile]
+    : settings
+  return setting === true ? 1 : Number(setting) || 0
+}
+
 export function validRepo(repo) {
   return typeof repo === 'string' && repoPattern.test(repo) && repo.split('/').every((part) => entryPath.test(part))
 }
@@ -62,8 +72,10 @@ export function hubAsset(repo, revision, path) {
 }
 
 export function isRegistration(record) {
+  const local = record?.source === 'local'
   if (!record || record.version !== 1 || !Object.hasOwn(adapters, record.adapter) ||
-      !validRepo(record.repo) || typeof record.revision !== 'string' || !commitPattern.test(record.revision) ||
+      (local ? record.repo !== localRepo || record.revision !== undefined :
+        !validRepo(record.repo) || typeof record.revision !== 'string' || !commitPattern.test(record.revision)) ||
       !Array.isArray(record.files) || record.files.length === 0 || record.files.length > 24) return false
   if (!record.files.every((file) => (
     file && validAssetPath(file.path) && Number.isSafeInteger(file.size) && file.size > 0 &&
@@ -73,7 +85,7 @@ export function isRegistration(record) {
   if (paths.size !== record.files.length) return false
   switch (record.adapter) {
     case 'litert-chat':
-      return record.files.length === 1 && /\.litertlm$/i.test(record.files[0].path) && shaPattern.test(record.files[0].sha256)
+      return record.files.length === 1 && /\.litertlm$/i.test(record.files[0].path) && (local || shaPattern.test(record.files[0].sha256))
     case 'onnx-chat': {
       const graph = record.files[0].path
       return Boolean(onnxChatVariant(graph) && onnxChatFiles.every((path) => paths.has(path)) &&
@@ -84,7 +96,8 @@ export function isRegistration(record) {
     case 'janus-image':
       return janusFiles.every((path) => paths.has(path))
     case 'sd-turbo':
-      return record.repo.toLowerCase() === turboRepo && turboFiles.every((path) => paths.has(path))
+      return turboFiles.every((path) => paths.has(path)) &&
+        (local ? turboTokenizerFiles.every((path) => paths.has(path)) : record.repo.toLowerCase() === turboRepo)
   }
 }
 

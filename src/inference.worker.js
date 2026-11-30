@@ -1,110 +1,97 @@
 import { Backend, Engine, LiteRtLm, loadLiteRtLm } from '@litert-lm/core'
-import { sha256 } from '@noble/hashes/sha2.js'
-import { bytesToHex } from '@noble/hashes/utils.js'
-import { liteRtModel, OUTPUT_TOKENS } from './chat-model.js'
+import { chatPreface, liteRtModel, OUTPUT_TOKENS } from './chat-model.js'
+import { liteCacheName } from './cache-store.js'
+import { workerError } from './errors.js'
+import { createLoadCache } from './load-cache.js'
+import { checkedModelResponse, selectedModelFile } from './model-assets.js'
 
 let engine
 let conversation
 let disableThinking = true
+let settings
 
 function send(type, data = {}) {
   self.postMessage({ type, ...data })
 }
 
-function errorMessage(error) {
-  if (error?.name === 'QuotaExceededError') {
-    return 'Browser storage is full. Free up space and try again.'
+async function getModel(model, cache) {
+  async function download() {
+    return (await checkedModelResponse(model, (loaded) => send('progress', { loaded }))).blob()
   }
-  return error instanceof Error ? error.message : String(error)
-}
+  if (cache.policy === 'memory-only') {
+    cache.skip()
+    return download()
+  }
 
-function cacheFile(model) {
-  return `browser-model-sdk-${model.sha256}.litertlm`
-}
-
-async function readCachedModel(root, model) {
+  let root
   try {
-    const handle = await root.getFileHandle(cacheFile(model))
-    const file = await handle.getFile()
-    return file.size === model.size ? file : undefined
-  } catch (error) {
-    if (error.name !== 'NotFoundError') throw error
+    if (!navigator.locks) throw new Error('Web Locks is unavailable.')
+    root = await navigator.storage.getDirectory()
+  } catch (cause) {
+    cache.unavailable('cache-read', model.path, cause)
+    cache.skip()
+    return download()
+  }
+
+  const filename = liteCacheName(model.sha256)
+  let entered = false
+  try {
+    return await navigator.locks.request(filename, async () => {
+      entered = true
+      try {
+        const handle = await root.getFileHandle(filename)
+        const file = await handle.getFile()
+        if (file.size === model.size) {
+          cache.hit()
+          return file
+        }
+      } catch (cause) {
+        if (cause.name !== 'NotFoundError') cache.unavailable('cache-read', model.path, cause)
+      }
+
+      const blob = await download()
+      try {
+        const handle = await root.getFileHandle(filename, { create: true })
+        await blob.stream().pipeTo(await handle.createWritable())
+        const file = await handle.getFile()
+        if (file.size !== model.size) throw new Error('The persisted checkpoint has the wrong size.')
+        cache.stored()
+        return file
+      } catch (cause) {
+        cache.unavailable('cache-write', model.path, cause)
+        cache.skip()
+        return blob
+      }
+    })
+  } catch (cause) {
+    if (entered) throw cause
+    cache.unavailable('cache-read', model.path, cause)
+    cache.skip()
+    return download()
   }
 }
 
-function verifyWeights(model) {
-  const hash = sha256.create()
-  const blockSize = 4 * 1024 ** 2
-  let block = new Uint8Array(blockSize)
-  let buffered = 0
-  let loaded = 0
-  let lastUpdate = 0
-  send('progress', { loaded })
-  return new TransformStream({
-    transform(chunk, controller) {
-      loaded += chunk.byteLength
-      if (loaded > model.size) throw new Error('The model file exceeded its expected size.')
-      hash.update(chunk)
-      const now = performance.now()
-      if (now - lastUpdate >= 125 || loaded === model.size) {
-        send('progress', { loaded })
-        lastUpdate = now
-      }
-      // Write in blocks to avoid an OPFS write for every network chunk.
-      for (let offset = 0; offset < chunk.length;) {
-        const count = Math.min(blockSize - buffered, chunk.length - offset)
-        block.set(chunk.subarray(offset, offset + count), buffered)
-        offset += count
-        buffered += count
-        if (buffered === blockSize) {
-          controller.enqueue(block)
-          block = new Uint8Array(blockSize)
-          buffered = 0
-        }
-      }
-    },
-    flush(controller) {
-      if (loaded !== model.size || bytesToHex(hash.digest()) !== model.sha256) {
-        throw new Error('The model file failed its integrity check. Use a fresh copy of the selected model.')
-      }
-      if (buffered) controller.enqueue(block.subarray(0, buffered))
-    },
-  })
-}
-
-async function getModel(model) {
-  const root = await navigator.storage.getDirectory()
-  const filename = cacheFile(model)
-  return navigator.locks.request(filename, async () => {
-    const cached = await readCachedModel(root, model)
-    if (cached) return cached
-
-    const verify = verifyWeights(model)
-    const response = await fetch(model.url, { credentials: 'omit', cache: 'no-store' })
-    if (!response.ok || !response.body) {
-      throw new Error(`Couldn't download the model from Hugging Face (HTTP ${response.status}).`)
-    }
-
-    const handle = await root.getFileHandle(filename, { create: true })
-    const file = await handle.createWritable()
-
-    // Closing the writer commits the file. A failed stream leaves no usable cached copy.
-    await response.body.pipeThrough(verify).pipeTo(file)
-    return handle.getFile()
-  })
-}
-
-function createConversation() {
+function createConversation(options = {}) {
   return engine.createConversation({
-    ...(disableThinking ? { preface: { extra_context: { enable_thinking: false } } } : {}),
-    sessionConfig: { maxOutputTokens: OUTPUT_TOKENS },
+    preface: {
+      messages: chatPreface(options),
+      ...(disableThinking ? { extra_context: { enable_thinking: false } } : {}),
+    },
+    sessionConfig: { maxOutputTokens: settings.effectiveMaxOutputTokens },
   })
 }
 
-async function load(registration) {
+async function load({ registration, localFiles, cache: policy, maxOutputTokens }) {
   const model = liteRtModel(registration)
-  disableThinking = model.disableThinking
-  const weights = await getModel(model)
+  const cache = createLoadCache(policy, Boolean(localFiles))
+  settings = {
+    requestedMaxOutputTokens: maxOutputTokens ?? OUTPUT_TOKENS,
+    effectiveMaxOutputTokens: Math.min(maxOutputTokens ?? OUTPUT_TOKENS, model.contextTokens - 1),
+  }
+  const weights = registration.source === 'local'
+    ? selectedModelFile(localFiles, registration.files[0])
+    : await getModel(model, cache)
+  disableThinking = model.disableThinking || (registration.source === 'local' && /gemma-4/i.test(weights.name))
   send('initializing')
 
   const wasmPath = LiteRtLm.DEFAULT_WASM_PATH
@@ -122,25 +109,30 @@ async function load(registration) {
     mainExecutorSettings: { maxNumTokens: model.contextTokens },
   })
   conversation = await createConversation()
-  send('ready')
+  send('ready', { cache: cache.snapshot(), chatSettings: settings })
 }
 
 async function generate(prompt) {
   const reader = conversation.sendMessageStreaming(prompt).getReader()
+  let finishReason = 'unknown'
 
   try {
     while (true) {
       const { done, value } = await reader.read()
       if (done) break
-      const text = value.content?.filter((part) => part.type === 'text').map((part) => part.text).join('')
+      const reason = value.finish_reason ?? value.finishReason
+      if (reason === 'length' || reason === 'max_tokens') finishReason = 'length'
+      else if (reason === 'eos') finishReason = 'stop'
+      const text = typeof value.content === 'string' ? value.content :
+        value.content?.filter((part) => part.type === 'text').map((part) => part.text).join('')
       if (text) send('delta', { text })
     }
 
     // Wait for the native executor to release before accepting another turn.
     await conversation.getTokenCount()
-    send('done')
+    send('done', { finishReason })
   } catch (error) {
-    send('generation-error', { message: errorMessage(error) })
+    send('generation-error', workerError(error))
   } finally {
     reader.releaseLock()
   }
@@ -149,19 +141,22 @@ async function generate(prompt) {
 async function handleMessage({ data }) {
   switch (data.type) {
     case 'load':
-      await load(data.registration)
+      await load(data)
       break
     case 'generate':
       await generate(data.prompt)
       break
-    case 'reset':
-      await conversation.delete()
-      conversation = await createConversation()
+    case 'reset': {
+      const next = await createConversation(data)
+      const previous = conversation
+      conversation = next
+      await previous.delete()
       send('reset')
       break
+    }
   }
 }
 
 self.addEventListener('message', (event) => {
-  handleMessage(event).catch((error) => send('error', { message: errorMessage(error) }))
+  handleMessage(event).catch((error) => send('error', workerError(error, event.data.type === 'load')))
 })

@@ -32,6 +32,16 @@ export interface ModelDescriptor<T extends ModelTask = ModelTask> extends ModelR
   readonly requiresFp16: boolean
 }
 
+export interface LocalModelDescriptor<T extends ModelTask = ModelTask> extends Omit<ModelDescriptor<T>, 'repo' | 'revision'> {
+  readonly source: 'local'
+  readonly folder: string
+}
+
+export interface LocalModelReport<T extends ModelTask = ModelTask> {
+  models: LocalModelDescriptor<T>[]
+  issues: string[]
+}
+
 export interface InspectOptions {
   signal?: AbortSignal
   findRelated?: boolean
@@ -56,7 +66,7 @@ export interface DeviceInfo {
 }
 
 export interface LoadProgress {
-  stage: 'download' | 'initialize' | 'ready'
+  stage: 'download' | 'read' | 'initialize' | 'ready'
   loadedBytes: number
   totalBytes: number
 }
@@ -65,13 +75,68 @@ export interface OperationOptions {
   signal?: AbortSignal
 }
 
+export type CachePolicy = 'prefer' | 'require' | 'memory-only'
+
+export interface LoadErrorDetails {
+  kind: 'cache' | 'quota' | 'download-interrupted' | 'download-http' | 'integrity'
+    | 'local-file' | 'device' | 'gpu-allocation' | 'initialize'
+  stage: 'preflight' | 'cache-read' | 'cache-write' | 'download' | 'verify' | 'read' | 'initialize'
+  file?: string
+  retryable: boolean
+  httpStatus?: number
+}
+
+export interface CacheResult {
+  readonly policy: CachePolicy
+  readonly status: 'local' | 'cached' | 'memory' | 'mixed'
+  readonly hits: number
+  readonly writes: number
+  readonly bypassed: number
+  readonly warning?: LoadErrorDetails & { message: string }
+}
+
+export interface PreflightReport {
+  device: DeviceInfo
+  requirements: {
+    secureContext: boolean
+    webgpu: boolean
+    webassembly: boolean
+    worker: boolean
+    shaderFp16: boolean
+    offscreenCanvas: boolean
+    persistentCache: boolean
+  }
+  blockers: { code: string; message: string }[]
+  files: { path: string; size: number; state: 'cached' | 'missing' | 'unknown' | 'local' | 'bypassed' }[]
+  totalBytes: number
+  downloadBytes: number | null
+  knownDownloadBytes: number
+}
+
 export interface OpenModelOptions<T extends ModelTask = ModelTask> extends OperationOptions {
   task?: T
+  cache?: CachePolicy
+  maxOutputTokens?: T extends 'chat' ? number : never
   onProgress?: (progress: LoadProgress) => void
+}
+
+export interface ChatSettings {
+  readonly requestedMaxOutputTokens: number
+  readonly effectiveMaxOutputTokens: number
+}
+
+export interface ChatFinish extends ChatSettings {
+  finishReason: 'stop' | 'length' | 'unknown'
 }
 
 export interface ChatOptions extends OperationOptions {
   onToken?: (text: string) => void
+  onFinish?: (event: ChatFinish) => void
+}
+
+export interface ResetChatOptions extends OperationOptions {
+  instructions?: string
+  history?: readonly { role: 'user' | 'assistant'; content: string }[]
 }
 
 export interface ImageOptions extends OperationOptions {
@@ -103,12 +168,14 @@ export type ClassificationChoice = string | { readonly label: string; readonly d
 interface Session<T extends ModelTask> {
   readonly task: T
   readonly model: ModelDescriptor<T>
+  readonly cache: CacheResult
   dispose(): void
 }
 
 export interface ChatSession extends Session<'chat'> {
+  readonly chatSettings: ChatSettings
   chat(prompt: string, options?: ChatOptions): Promise<string>
-  reset(options?: OperationOptions): Promise<void>
+  reset(options?: ResetChatOptions): Promise<void>
 }
 
 export interface ImageSession extends Session<'image'> {
@@ -126,17 +193,22 @@ type SessionByTask = {
 }
 
 export type ModelSession<T extends ModelTask = ModelTask> = SessionByTask[T]
+type LocalSessionByTask = {
+  [T in ModelTask]: Omit<SessionByTask[T], 'model'> & { readonly model: LocalModelDescriptor<T> }
+}
+export type LocalModelSession<T extends ModelTask = ModelTask> = LocalSessionByTask[T]
 
 export type ModelErrorCode =
   | 'INVALID_MODEL' | 'INVALID_ARGUMENT' | 'HUB_REQUEST_FAILED' | 'ACCESS_REQUIRED'
   | 'UNSUPPORTED_MODEL' | 'DEVICE_UNSUPPORTED' | 'WORKER_FAILED' | 'LOAD_FAILED'
-  | 'INFERENCE_FAILED' | 'BUSY' | 'DISPOSED' | 'ABORTED' | 'CALLBACK_FAILED'
+  | 'INFERENCE_FAILED' | 'LOCAL_READ_FAILED' | 'BUSY' | 'DISPOSED' | 'ABORTED' | 'CALLBACK_FAILED'
 
 export class ModelError extends Error {
-  constructor(code: ModelErrorCode, message: string, context?: { operation?: string; repo?: string; cause?: unknown })
+  constructor(code: ModelErrorCode, message: string, context?: { operation?: string; repo?: string; cause?: unknown; details?: LoadErrorDetails })
   readonly code: ModelErrorCode
   readonly operation?: string
   readonly repo?: string
+  readonly details?: LoadErrorDetails
 }
 
 export const HUGGING_FACE_BROWSE_URL: string
@@ -148,8 +220,20 @@ export function listModels<T extends ModelTask = ModelTask>(filter?: {
 }): Promise<ModelDescriptor<T>[]>
 
 export function inspectModel(url: string, options?: InspectOptions): Promise<InspectReport>
+export function scanLocalModels<T extends ModelTask = ModelTask>(
+  input: FileSystemDirectoryHandle | FileList | Iterable<File>, options?: OperationOptions & { task?: T },
+): Promise<LocalModelReport<T>>
 export function getDeviceInfo(): Promise<DeviceInfo>
+export function preflightModel(
+  input: ModelRegistration | LocalModelDescriptor, options?: OperationOptions & { cache?: CachePolicy },
+): Promise<PreflightReport>
 
+export function openModel<T extends ModelTask>(
+  input: LocalModelDescriptor, options: OpenModelOptions<T> & { task: T },
+): Promise<LocalModelSession<T>>
+export function openModel<T extends ModelTask>(
+  input: LocalModelDescriptor<T>, options?: OpenModelOptions<T>,
+): Promise<LocalModelSession<T>>
 export function openModel<T extends ModelTask>(
   input: string | ModelRegistration, options: OpenModelOptions<T> & { task: T },
 ): Promise<ModelSession<T>>
@@ -159,3 +243,6 @@ export function openModel<T extends ModelTask>(
 export function openModel(
   input: string | ModelRegistration, options?: OpenModelOptions,
 ): Promise<ModelSession>
+export function openModel<T extends ModelTask>(
+  input: ModelDescriptor<T> | LocalModelDescriptor<T>, options?: OpenModelOptions<T>,
+): Promise<ModelSession<T> | LocalModelSession<T>>

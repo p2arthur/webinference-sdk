@@ -1,6 +1,9 @@
 import { env as ortEnv, InferenceSession, Tensor } from 'onnxruntime-web/webgpu'
 import { AutoProcessor, AutoTokenizer, BaseStreamer, env as hfEnv, MultiModalityCausalLM } from '@huggingface/transformers'
-import { cachedModelAsset } from './model-assets.js'
+import { turboTokenizer } from './cache-store.js'
+import { workerError } from './errors.js'
+import { createLoadCache } from './load-cache.js'
+import { modelAssetBytes, useLocalTransformersFiles, useRemoteTransformersFiles } from './model-assets.js'
 import { hubAsset, isRegistration } from './model-registry.js'
 
 const turboFiles = [
@@ -22,20 +25,23 @@ ortEnv.wasm.numThreads = 1
 ortEnv.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/'
 ortEnv.webgpu.powerPreference = 'high-performance'
 
-async function loadTurbo(registration) {
-  const tokenizer = await AutoTokenizer.from_pretrained('Xenova/clip-vit-base-patch32', {
-    revision: '6b7c523703ae26e39be4b03774966f8571c7f523',
-  })
+async function loadTurbo(registration, localFiles, cache) {
+  let tokenizer
+  if (localFiles) {
+    useLocalTransformersFiles(hfEnv, registration.repo, localFiles, 'tokenizer/')
+    tokenizer = await AutoTokenizer.from_pretrained(registration.repo)
+  } else {
+    tokenizer = await AutoTokenizer.from_pretrained(turboTokenizer.repo, { revision: turboTokenizer.revision })
+  }
   tokenizer.pad_token_id = 0
 
   const sessions = {}
   let loaded = 0
   for (const asset of turboFiles) {
-    const weights = await cachedModelAsset({
-      cacheName: 'browser-model-sdk-weights-v1',
-      url: hubAsset(registration.repo, registration.revision, asset.path),
-      name: asset.path,
-      size: registration.files.find(({ path }) => path === asset.path).size,
+    const weights = await modelAssetBytes({
+      url: localFiles ? undefined : hubAsset(registration.repo, registration.revision, asset.path),
+      localFiles, cache,
+      asset: registration.files.find(({ path }) => path === asset.path),
       onProgress: (bytes) => send('load-progress', { loaded: loaded + bytes }),
     })
     loaded += weights.byteLength
@@ -122,9 +128,10 @@ async function generateTurbo(prompt, seed) {
   }
 }
 
-async function loadJanus(registration) {
+async function loadJanus(registration, localFiles) {
+  if (localFiles) useLocalTransformersFiles(hfEnv, registration.repo, localFiles)
   const files = new Map()
-  let lastUpdate = 0
+  let lastUpdate = localFiles ? -Infinity : 0
   const options = {
     revision: registration.revision,
     progress_callback(event) {
@@ -180,21 +187,22 @@ self.addEventListener('message', async ({ data }) => {
   busy = true
   try {
     if (data.type === 'load') {
-      const { registration } = data
+      const { registration, localFiles, cache: policy } = data
       if (!isRegistration(registration) || !['sd-turbo', 'janus-image'].includes(registration.adapter)) {
         throw new Error('Choose a compatible image generation export.')
       }
       const engine = registration.adapter
-      const handles = engine === 'sd-turbo' ? await loadTurbo(registration) : await loadJanus(registration)
+      const cache = createLoadCache(policy, Boolean(localFiles))
+      if (!localFiles) useRemoteTransformersFiles(hfEnv, registration, cache)
+      const handles = engine === 'sd-turbo' ? await loadTurbo(registration, localFiles, cache) : await loadJanus(registration, localFiles)
       model = { engine, ...handles }
-      send('ready')
+      send('ready', { cache: cache.snapshot() })
     } else if (data.type === 'generate' && model) {
       const result = model.engine === 'sd-turbo' ? await generateTurbo(data.prompt, data.seed) : await generateJanus(data.prompt)
       send('result', result)
     }
   } catch (error) {
-    const message = error?.name === 'QuotaExceededError' ? 'Browser storage is full. Free up site storage and try again.' : (error?.message ?? String(error))
-    send('error', { message, during: data.type })
+    send('error', workerError(error, data.type === 'load'))
   } finally {
     busy = false
   }

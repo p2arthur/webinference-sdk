@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model inspector | WebInference SDK</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header><a href="../">WebInference SDK / Examples</a></header>
+  <main>
+    <h1>Model inspector</h1>
+    <p class="lead">Paste a Hugging Face repository, revision, or file URL. Inspection reads metadata and small configuration files.</p>
+    <div class="workspace">
+      <form>
+        <label>Hugging Face URL <input id="url" type="url" required value="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct"></label>
+        <div class="actions">
+          <button type="submit">Inspect URL</button>
+          <button type="button" data-cancel disabled>Cancel</button>
+        </div>
+        <p><a id="browse" target="_blank" rel="noopener noreferrer">Browse candidate exports on Hugging Face</a></p>
+        <p class="status" role="status"></p>
+      </form>
+      <section class="result" aria-labelledby="output">
+        <h2 id="output">Compatibility report</h2>
+        <p class="empty">Inspect a repository to see its compatible exports and any issues.</p>
+        <div id="report" hidden></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

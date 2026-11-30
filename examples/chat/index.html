@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streaming chat | WebInference SDK</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header><a href="../">WebInference SDK / Examples</a></header>
+  <main>
+    <h1>Streaming chat</h1>
+    <p class="lead">Send a prompt and keep chatting in the same session. The first message loads the selected checkpoint.</p>
+    <div class="workspace">
+      <form>
+        <label>Model <select id="model" disabled aria-describedby="model-hint"></select>
+          <span class="hint" id="model-hint">Gemma 4 E2B is the checkpoint used in the first WebInference prototype.</span>
+        </label>
+        <label>Prompt <textarea id="prompt" required rows="4">What color is the sky on a clear day?</textarea></label>
+        <div class="actions">
+          <button type="submit" disabled>Send message</button>
+          <button type="button" id="reset" disabled>Clear chat</button>
+          <button type="button" data-cancel disabled>Cancel</button>
+        </div>
+        <p class="status" role="status"></p>
+      </form>
+      <section class="result" aria-labelledby="conversation">
+        <h2 id="conversation">Conversation</h2>
+        <p class="empty">Messages will appear here.</p>
+        <ol class="transcript" role="log" aria-label="Chat messages" aria-relevant="additions"></ol>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

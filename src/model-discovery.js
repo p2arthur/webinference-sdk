@@ -4,17 +4,22 @@ import { adapters, onnxChatVariant, registrationId, registrationName, registrati
 
 export const HUGGING_FACE_BROWSE_URL = 'https://huggingface.co/models?library=transformers.js&pipeline_tag=text-generation&other=onnx&num_parameters=min:0,max:3B&sort=downloads'
 
-export function describeModel({ version, adapter, repo, revision, files }) {
-  const registration = { version, adapter, repo, revision, files: files.map(({ path, size, sha256 }) => (
+export function describeModel({ version, adapter, repo, revision, files }, local) {
+  const registration = { adapter, repo, revision, files: files.map(({ path, size, sha256 }) => (
     Object.freeze({ path, size, ...(sha256 ? { sha256 } : {}) })
   )) }
   const variant = adapter === 'onnx-chat' ? onnxChatVariant(files[0].path).dtype : undefined
   const task = adapters[adapter].task
+  const identity = local ? {
+    ...local,
+    source: 'local',
+    name: variant ? `${local.name} · ${variant.toUpperCase()}` : local.name,
+  } : { repo, revision, id: registrationId(registration), name: registrationName(registration) }
   return Object.freeze({
-    ...registration,
+    version,
+    adapter,
+    ...identity,
     files: Object.freeze(registration.files),
-    id: registrationId(registration),
-    name: registrationName(registration),
     bytes: registrationSize(registration),
     task,
     variant,
@@ -23,7 +28,7 @@ export function describeModel({ version, adapter, repo, revision, files }) {
 }
 
 export async function listModels({ task, search, maxDownloadBytes = Infinity } = {}) {
-  const { default: catalog } = await import('./model-catalog.json')
+  const { default: catalog } = await import('./model-catalog.json', { with: { type: 'json' } })
   const query = search?.toLowerCase().trim()
   return catalog
     .filter((record) => (
@@ -31,7 +36,7 @@ export async function listModels({ task, search, maxDownloadBytes = Infinity } =
       (!query || record.repo.toLowerCase().includes(query)) &&
       registrationSize(record) <= maxDownloadBytes
     ))
-    .map(describeModel)
+    .map((record) => describeModel(record))
 }
 
 function describeReport(report) {
@@ -39,7 +44,7 @@ function describeReport(report) {
     repo: report.repo,
     revision: report.revision,
     status: report.candidates.length ? 'ready' : report.verdict === 'Access required' ? 'access-required' : 'unsupported',
-    models: report.candidates.map(describeModel),
+    models: report.candidates.map((record) => describeModel(record)),
     issues: report.issues.slice(),
     alternatives: (report.alternatives ?? []).map(describeReport),
   }

@@ -1,6 +1,8 @@
 import { AutoConfig, AutoTokenizer, env as transformersEnv } from '@huggingface/transformers'
 import { env, InferenceSession, Tensor } from 'onnxruntime-web/webgpu'
-import { cachedModelAsset } from './model-assets.js'
+import { workerError } from './errors.js'
+import { createLoadCache } from './load-cache.js'
+import { modelAssetBytes, useLocalTransformersFiles, useRemoteTransformersFiles } from './model-assets.js'
 import { hubAsset, isRegistration, layaConfigSupported } from './model-registry.js'
 
 const graphPath = 'onnx/model_fp16.onnx'
@@ -18,26 +20,28 @@ let busy = false
 
 const send = (type, data = {}) => self.postMessage({ type, ...data })
 
-function readAsset(repo, revision, asset, offset) {
-  return cachedModelAsset({
-    cacheName: 'browser-model-sdk-weights-v1',
-    url: hubAsset(repo, revision, asset.path),
-    size: asset.size,
-    name: asset.path,
+function readAsset(repo, revision, asset, offset, localFiles, cache) {
+  return modelAssetBytes({
+    url: localFiles ? undefined : hubAsset(repo, revision, asset.path),
+    localFiles, cache, asset,
     onProgress: (loaded) => send('load-progress', { loaded: offset + loaded }),
   })
 }
 
-async function load(registration) {
+async function load({ registration, localFiles, cache: policy }) {
   if (!isRegistration(registration) || registration.adapter !== 'laya-choice') throw new Error('Choose a compatible Laya model.')
   const { repo, revision, files } = registration
+  const cache = createLoadCache(policy, Boolean(localFiles))
+  if (localFiles) useLocalTransformersFiles(transformersEnv, repo, localFiles)
+  else useRemoteTransformersFiles(transformersEnv, registration, cache)
   const graph = files.find(({ path }) => path === graphPath)
   const weights = files.find(({ path }) => path === weightsPath)
   const config = await AutoConfig.from_pretrained(repo, { revision })
   if (!layaConfigSupported(config)) throw new Error('This Laya export uses a different choice or tokenizer configuration.')
   const tokenizer = await AutoTokenizer.from_pretrained(repo, { revision })
-  const graphData = await readAsset(repo, revision, graph, 0)
-  const externalData = await readAsset(repo, revision, weights, graph.size)
+  const graphData = await readAsset(repo, revision, graph, 0, localFiles, cache)
+  const externalData = await readAsset(repo, revision, weights, graph.size, localFiles, cache)
+  const storage = cache.snapshot()
   send('preparing')
   const session = await InferenceSession.create(graphData, {
     executionProviders: ['webgpu'],
@@ -57,7 +61,7 @@ async function load(registration) {
     optionLimit: config.laya.max_option_tokens,
     temperature: config.laya.temperature_by_options['choice:3-5'],
   }
-  send('ready')
+  send('ready', { cache: storage })
 }
 
 async function predictBatch(messages, { header, markers, tokenLimit }) {
@@ -128,11 +132,10 @@ self.addEventListener('message', async ({ data }) => {
   if (busy) return
   busy = true
   try {
-    if (data.type === 'load') await load(data.registration)
+    if (data.type === 'load') await load(data)
     if (data.type === 'run' && engine) await run(data.messages, data.choices, data.question)
   } catch (error) {
-    const message = error?.name === 'QuotaExceededError' ? 'Browser storage is full. Free up site storage and try again.' : (error?.message ?? String(error))
-    send('error', { message, during: data.type })
+    send('error', workerError(error, data.type === 'load'))
   } finally {
     busy = false
   }

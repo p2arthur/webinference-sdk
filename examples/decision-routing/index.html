@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision routing | WebInference SDK</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header><a href="../">WebInference SDK / Examples</a></header>
+  <main>
+    <h1>Decision routing</h1>
+    <p class="lead">Ask Laya to route each support message to Billing, Account access, or Technical issue. The FP16 export uses about 851 MB of model files.</p>
+    <div class="workspace">
+      <form>
+        <label>Messages <textarea id="messages" rows="7" required aria-describedby="message-hint">I was charged twice for the same renewal.
+I forgot my password and the reset email never arrives.
+The export button crashes the app every time.</textarea>
+          <span class="hint" id="message-hint">Enter one message per line.</span>
+        </label>
+        <label>Model folder (optional) <input id="folder" type="file" webkitdirectory aria-describedby="folder-hint">
+          <span class="hint" id="folder-hint">Reuse a Laya ONNX export, or leave empty to use Hugging Face.</span>
+        </label>
+        <div class="actions">
+          <button type="submit">Route messages</button>
+          <button type="button" data-cancel disabled>Cancel</button>
+        </div>
+        <p class="status" role="status"></p>
+      </form>
+      <section class="result" aria-labelledby="output">
+        <h2 id="output">Suggested routes</h2>
+        <p class="empty">Run the batch to see each message’s label and its score.</p>
+        <table hidden>
+          <thead><tr><th scope="col">Message</th><th scope="col">Route</th><th scope="col">Score</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

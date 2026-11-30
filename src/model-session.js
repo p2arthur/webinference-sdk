@@ -7,14 +7,15 @@ function requireText(text, field, operation, repo) {
   return text.trim()
 }
 
-export function createModelSession(model, transport) {
+export function createModelSession(model, transport, { cache, chatSettings } = {}) {
   const { task, repo, adapter } = model
-  const session = { task, model, dispose: transport.dispose }
+  const session = { task, model, cache, dispose: transport.dispose }
 
   if (task === 'chat') {
     return {
       ...session,
-      async chat(prompt, { signal, onToken } = {}) {
+      chatSettings,
+      async chat(prompt, { signal, onToken, onFinish } = {}) {
         const text = requireText(prompt, 'Prompt', 'chat', repo)
         let reply = ''
         return transport.run('chat', { type: 'generate', prompt: text }, signal, (data, resolve) => {
@@ -22,11 +23,26 @@ export function createModelSession(model, transport) {
             reply += data.text
             onToken?.(data.text)
           }
-          if (data.type === 'done') resolve(reply)
+          if (data.type === 'done') {
+            onFinish?.({ finishReason: data.finishReason ?? 'unknown', ...chatSettings, ...data.settings })
+            resolve(reply)
+          }
         })
       },
-      reset({ signal } = {}) {
-        return transport.run('reset', { type: 'reset' }, signal, (data, resolve) => {
+      async reset({ signal, instructions, history = [] } = {}) {
+        const operation = 'reset'
+        const system = instructions === undefined ? undefined : requireText(instructions, 'Instructions', operation, repo)
+        if (!Array.isArray(history) || history.length % 2 !== 0) {
+          throw new ModelError('INVALID_ARGUMENT', 'History must contain complete user and assistant turns.', { operation, repo })
+        }
+        const messages = Array.from(history, (message, index) => {
+          const role = index % 2 ? 'assistant' : 'user'
+          if (message?.role !== role) {
+            throw new ModelError('INVALID_ARGUMENT', 'History must alternate user and assistant messages.', { operation, repo })
+          }
+          return { role, content: requireText(message.content, 'Message content', operation, repo) }
+        })
+        return transport.run(operation, { type: 'reset', instructions: system, history: messages }, signal, (data, resolve) => {
           if (data.type === 'reset') resolve()
         })
       },
