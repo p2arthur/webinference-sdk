@@ -4,7 +4,7 @@
 [![GitHub CI](https://github.com/p2arthur/webinference-sdk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/p2arthur/webinference-sdk/actions/workflows/ci.yml)
 [![DevLoot demo coming soon](https://img.shields.io/badge/DevLoot_demo-coming_soon-64748b)](https://devloot.xyz/demos/web-inference)
 
-[Quickstart](#quickstart) · [Examples](examples/) · [Benchmark](#browser-benchmark) · [Changelog](CHANGELOG.md)
+[Quickstart](#quickstart) · [Examples](examples/) · [Benchmark](#browser-benchmark) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Run browser-ready models for chat, image generation, and text classification. The SDK selects a runtime for the model, checks device requirements, loads weights from disk or the Hub, and runs inference in a browser worker.
 
