@@ -8,6 +8,8 @@
 
 Run browser-ready models for chat, image generation, and text classification. The SDK selects a runtime for the model, checks device requirements, loads weights from disk or the Hub, and runs inference in a browser worker.
 
+For document-grounded agents, the [Browser Agent ADK](https://github.com/p2arthur/browser-agent-adk) adds IndexedDB memory, page citations, and typed tools on top of this SDK. Its [PDF reader example](https://github.com/p2arthur/browser-agent-adk/tree/v0.1.0/examples/reader) shows how a local model can navigate to the page behind an answer.
+
 ## Quickstart
 
 The first chat uses SmolLM2 135M Q4, which downloads about 184 MB. Use a browser with WebGPU enabled and serve the app on HTTPS or localhost. The SDK is an ES module with TypeScript declarations.
