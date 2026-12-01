@@ -1,6 +1,6 @@
 {
   "name": "@p2arthur/webinference-sdk",
-  "version": "0.2.0-preview.2",
+  "version": "0.2.0",
   "description": "Run browser-ready models from local files or Hugging Face for chat, image generation, and text classification.",
   "homepage": "https://github.com/p2arthur/webinference-sdk#readme",
   "keywords": [
