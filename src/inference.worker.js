@@ -1,4 +1,6 @@
 import { Backend, Engine, LiteRtLm, loadLiteRtLm } from '@litert-lm/core'
+import { fileDigest } from './cached-weights.js'
+import { listModels } from './model-discovery.js'
 import { chatPreface, liteRtModel, OUTPUT_TOKENS } from './chat-model.js'
 import { liteCacheName } from './cache-store.js'
 import { workerError } from './errors.js'
@@ -7,7 +9,10 @@ import { checkedModelResponse, selectedModelFile } from './model-assets.js'
 
 let engine
 let conversation
+let activeReader
+let generation
 let disableThinking = true
+let contextLimit
 let settings
 
 function send(type, data = {}) {
@@ -82,13 +87,23 @@ function createConversation(options = {}) {
 }
 
 async function load({ registration, localFiles, cache: policy, maxOutputTokens }) {
-  const model = liteRtModel(registration)
+  let model = liteRtModel(registration)
+  if (registration.source === 'local') {
+    const file = selectedModelFile(localFiles, registration.files[0])
+    const candidates = (await listModels({ task: 'chat' })).filter(m => m.adapter === 'litert-chat' && m.bytes === file.size)
+    if (candidates.length) {
+      const digest = await fileDigest(file)
+      const known = candidates.find(m => m.files[0].sha256 === digest)
+      if (known) model = liteRtModel(known)
+    }
+  }
   const cache = createLoadCache(policy, Boolean(localFiles))
+  contextLimit = model.contextTokens
   settings = {
     requestedMaxOutputTokens: maxOutputTokens ?? OUTPUT_TOKENS,
     effectiveMaxOutputTokens: Math.min(maxOutputTokens ?? OUTPUT_TOKENS, model.contextTokens - 1),
   }
-  const weights = registration.source === 'local'
+  const weights = localFiles
     ? selectedModelFile(localFiles, registration.files[0])
     : await getModel(model, cache)
   disableThinking = model.disableThinking || (registration.source === 'local' && /gemma-4/i.test(weights.name))
@@ -114,6 +129,7 @@ async function load({ registration, localFiles, cache: policy, maxOutputTokens }
 
 async function generate(prompt) {
   const reader = conversation.sendMessageStreaming(prompt).getReader()
+  activeReader = reader
   let finishReason = 'unknown'
 
   try {
@@ -134,6 +150,7 @@ async function generate(prompt) {
   } catch (error) {
     send('generation-error', workerError(error))
   } finally {
+    activeReader = undefined
     reader.releaseLock()
   }
 }
@@ -143,8 +160,24 @@ async function handleMessage({ data }) {
     case 'load':
       await load(data)
       break
+    case 'budget':
+      // LiteRT exposes the existing conversation count but no prompt tokenizer.
+      send('budget', { budget: { contextLimit, historyTokens: await conversation.getTokenCount(), inputTokens: null, availableReplyTokens: null } })
+      break
     case 'generate':
-      await generate(data.prompt)
+      generation = generate(data.prompt)
+      await generation
+      break
+    case 'cancel':
+      // Stream cancellation interrupts native decoding. Deletion waits on the
+      // executor mutex before replacing only the conversation on the same GPU engine.
+      try {
+        await activeReader?.cancel()
+        await generation
+        await conversation.delete()
+        conversation = await createConversation()
+        send('canceled')
+      } catch (error) { send('error', { ...workerError(error), fatal: true }) }
       break
     case 'reset': {
       const next = await createConversation(data)

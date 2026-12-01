@@ -29,6 +29,12 @@ export function createModelSession(model, transport, { cache, chatSettings } = {
           }
         })
       },
+      async budget(prompt, { signal } = {}) {
+        const text = requireText(prompt, 'Prompt', 'budget', repo)
+        return transport.run('budget', { type: 'budget', prompt: text }, signal, (data, resolve) => {
+          if (data.type === 'budget') resolve(data.budget)
+        })
+      },
       async reset({ signal, instructions, history = [] } = {}) {
         const operation = 'reset'
         const system = instructions === undefined ? undefined : requireText(instructions, 'Instructions', operation, repo)

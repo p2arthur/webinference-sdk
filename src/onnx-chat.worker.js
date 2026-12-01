@@ -23,7 +23,7 @@ let customLimit
 async function load({ registration, localFiles, cache: policy, maxOutputTokens }) {
   if (!isRegistration(registration) || registration.adapter !== 'onnx-chat') throw new Error('Choose a Transformers.js ONNX chat export.')
   const cache = createLoadCache(policy, Boolean(localFiles))
-  if (registration.source === 'local') useLocalTransformersFiles(env, registration.repo, localFiles)
+  if (localFiles) useLocalTransformersFiles(env, registration.repo, localFiles)
   else useRemoteTransformersFiles(env, registration, cache)
   const graph = registration.files[0].path
   const { dtype, modelFile } = onnxChatVariant(graph)
@@ -67,7 +67,7 @@ function formatHistory(messages) {
   return messages.map(({ role, content }) => `${labels[role]}: ${content}`).join('\n') + '\nAssistant:'
 }
 
-async function generate(prompt) {
+function preparePrompt(prompt) {
   const messages = [...history, { role: 'user', content: prompt }]
   const inputLimit = contextLimit - settings.effectiveMaxOutputTokens
   const format = () => formatHistory([...preface, ...messages])
@@ -81,8 +81,13 @@ async function generate(prompt) {
     formatted = format()
     inputTokens = tokenize(formatted)
   }
-  if (inputTokens.length > allowedInput) throw new Error(`This message exceeds the ${allowedInput}-token input limit.`)
-  const outputLimit = Math.min(settings.effectiveMaxOutputTokens, contextLimit - inputTokens.length)
+  return { messages, formatted, inputTokens: inputTokens.length, allowedInput }
+}
+
+async function generate(prompt) {
+  const { messages, formatted, inputTokens, allowedInput } = preparePrompt(prompt)
+  if (inputTokens > allowedInput) throw new Error(`This message exceeds the ${allowedInput}-token input limit.`)
+  const outputLimit = Math.min(settings.effectiveMaxOutputTokens, contextLimit - inputTokens)
   const inputs = tokenizer(formatted, { add_special_tokens: !tokenizer.chat_template })
   let text = ''
   const streamer = new TextStreamer(tokenizer, {
@@ -120,6 +125,11 @@ self.addEventListener('message', async ({ data }) => {
   try {
     if (data.type === 'load') await load(data)
     if (data.type === 'generate' && model) await generate(data.prompt)
+    if (data.type === 'budget') {
+      const { inputTokens, allowedInput } = preparePrompt(data.prompt)
+      send('budget', { budget: { contextLimit, historyTokens: null, inputTokens,
+        availableReplyTokens: inputTokens > allowedInput ? 0 : Math.min(settings.effectiveMaxOutputTokens, contextLimit - inputTokens) } })
+    }
     if (data.type === 'reset') {
       const initial = chatPreface(data)
       if (initial.length) {

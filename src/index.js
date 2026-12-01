@@ -1,3 +1,4 @@
+import { cachedFiles } from './cached-weights.js'
 import { getDeviceInfo } from './device.js'
 import { ModelError, checkAbort } from './errors.js'
 import { localModelSource } from './local-models.js'
@@ -10,6 +11,9 @@ import { createWorkerTransport } from './worker-transport.js'
 
 export { getDeviceInfo, ModelError, inspectModel }
 export { HUGGING_FACE_BROWSE_URL, listModels } from './model-discovery.js'
+export { rememberModelFile, reconnectModelFile, forgetModelFile } from './model-file-handle.js'
+export { createConversation } from './conversation.js'
+export { getCachedModelFile } from './cached-weights.js'
 export { scanLocalModels } from './local-models.js'
 export { preflightModel } from './preflight.js'
 
@@ -32,11 +36,14 @@ async function resolveModel(input, task, signal) {
   return describeModel(input)
 }
 
-export async function openModel(input, { task, signal, onProgress, cache = 'prefer', maxOutputTokens } = {}) {
+export async function openModel(input, { task, signal, onProgress, cache = 'prefer', allowWeightDownload = true, maxOutputTokens } = {}) {
   const operation = 'openModel'
   validateCache(cache, operation)
   checkAbort(signal, operation)
   const local = localModelSource(input)
+  if (typeof allowWeightDownload !== 'boolean' || (!allowWeightDownload && typeof input === 'string')) {
+    throw new ModelError('INVALID_ARGUMENT', 'Use a model descriptor for a cache-only load and a boolean allowWeightDownload option.', { operation })
+  }
   const model = local ? input : await resolveModel(input, task, signal)
   if (task && model.task !== task) {
     throw new ModelError('UNSUPPORTED_MODEL', `This export supports ${model.task}. Choose a ${task} export.`, { operation, repo: model.repo })
@@ -45,6 +52,7 @@ export async function openModel(input, { task, signal, onProgress, cache = 'pref
       (model.task !== 'chat' || !Number.isSafeInteger(maxOutputTokens) || maxOutputTokens <= 0)) {
     throw new ModelError('INVALID_ARGUMENT', 'maxOutputTokens must be a positive integer for a chat model.', { operation, repo: model.repo })
   }
+  const snapshot = !local && !allowWeightDownload ? await cachedFiles(model, cache, operation, signal) : undefined
   const { blockers } = await modelDevice(model, cache)
   checkAbort(signal, operation, model.repo)
   if (blockers.length) {
@@ -65,21 +73,21 @@ export async function openModel(input, { task, signal, onProgress, cache = 'pref
     throw new ModelError('WORKER_FAILED', 'Could not start the model worker. Check that this site allows blob workers.', { operation, repo: model.repo, cause })
   }
 
-  const transport = createWorkerTransport(worker, model.repo)
+  const transport = createWorkerTransport(worker, model.repo, model.adapter)
   let loadedBytes = 0
   try {
-    const request = { type: 'load', registration: local?.registration ?? model, localFiles: local?.files, cache, maxOutputTokens }
+    const request = { type: 'load', registration: local?.registration ?? model, localFiles: local?.files ?? snapshot, cache, maxOutputTokens }
     const result = await transport.run(operation, request, signal, (data, resolve) => {
       if (data.type === 'load-progress' || data.type === 'progress') {
         if (Number.isFinite(data.loaded)) loadedBytes = Math.max(loadedBytes, Math.min(data.loaded, model.bytes))
-        onProgress?.({ stage: local ? 'read' : 'download', loadedBytes, totalBytes: model.bytes })
+        onProgress?.({ stage: local || snapshot ? 'read' : 'download', loadedBytes, totalBytes: model.bytes })
       }
       if (data.type === 'initializing' || data.type === 'preparing') {
         onProgress?.({ stage: 'initialize', loadedBytes: model.bytes, totalBytes: model.bytes })
       }
       if (data.type === 'ready') {
         onProgress?.({ stage: 'ready', loadedBytes: model.bytes, totalBytes: model.bytes })
-        resolve({ cache: data.cache, chatSettings: data.chatSettings })
+        resolve({ cache: snapshot ? { policy: cache, status: 'cached', hits: snapshot.size, writes: 0, bypassed: 0 } : data.cache, chatSettings: data.chatSettings })
       }
     })
     return createModelSession(model, transport, result)

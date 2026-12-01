@@ -79,7 +79,7 @@ form.addEventListener('submit', (event) => {
       setStatus(status, 'Reply complete.')
     } catch (error) {
       if (reply && !reply.textContent) reply.textContent = signal.aborted ? 'Reply canceled.' : 'Reply unavailable.'
-      closeSession()
+      if (error.recovery?.worker !== 'usable') closeSession()
       throw error
     }
   })

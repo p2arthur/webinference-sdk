@@ -115,6 +115,7 @@ export interface PreflightReport {
 
 export interface OpenModelOptions<T extends ModelTask = ModelTask> extends OperationOptions {
   task?: T
+  allowWeightDownload?: boolean
   cache?: CachePolicy
   maxOutputTokens?: T extends 'chat' ? number : never
   onProgress?: (progress: LoadProgress) => void
@@ -174,6 +175,7 @@ interface Session<T extends ModelTask> {
 
 export interface ChatSession extends Session<'chat'> {
   readonly chatSettings: ChatSettings
+  budget(prompt: string, options?: OperationOptions): Promise<TokenBudget>
   chat(prompt: string, options?: ChatOptions): Promise<string>
   reset(options?: ResetChatOptions): Promise<void>
 }
@@ -200,11 +202,13 @@ export type LocalModelSession<T extends ModelTask = ModelTask> = LocalSessionByT
 
 export type ModelErrorCode =
   | 'INVALID_MODEL' | 'INVALID_ARGUMENT' | 'HUB_REQUEST_FAILED' | 'ACCESS_REQUIRED'
-  | 'UNSUPPORTED_MODEL' | 'DEVICE_UNSUPPORTED' | 'WORKER_FAILED' | 'LOAD_FAILED'
+  | 'UNSUPPORTED_MODEL' | 'DEVICE_UNSUPPORTED' | 'WORKER_FAILED' | 'WEIGHTS_UNAVAILABLE' | 'LOAD_FAILED'
   | 'INFERENCE_FAILED' | 'LOCAL_READ_FAILED' | 'BUSY' | 'DISPOSED' | 'ABORTED' | 'CALLBACK_FAILED'
 
 export class ModelError extends Error {
   constructor(code: ModelErrorCode, message: string, context?: { operation?: string; repo?: string; cause?: unknown; details?: LoadErrorDetails })
+  readonly missingFiles?: readonly { path: string; size: number; availableBytes: number; state: 'missing' | 'unknown' | 'bypassed' }[]
+  readonly recovery?: { worker: 'usable' | 'closed' | 'unknown'; conversation: 'reset' | 'lost' | 'unknown'; outputEmitted: boolean }
   readonly code: ModelErrorCode
   readonly operation?: string
   readonly repo?: string
@@ -223,6 +227,7 @@ export function inspectModel(url: string, options?: InspectOptions): Promise<Ins
 export function scanLocalModels<T extends ModelTask = ModelTask>(
   input: FileSystemDirectoryHandle | FileList | Iterable<File>, options?: OperationOptions & { task?: T },
 ): Promise<LocalModelReport<T>>
+export function getCachedModelFile(model: ModelRegistration, options?: OperationOptions): Promise<File>
 export function getDeviceInfo(): Promise<DeviceInfo>
 export function preflightModel(
   input: ModelRegistration | LocalModelDescriptor, options?: OperationOptions & { cache?: CachePolicy },
@@ -246,3 +251,24 @@ export function openModel(
 export function openModel<T extends ModelTask>(
   input: ModelDescriptor<T> | LocalModelDescriptor<T>, options?: OpenModelOptions<T>,
 ): Promise<ModelSession<T> | LocalModelSession<T>>
+
+export interface TokenBudget {
+  contextLimit: number
+  historyTokens: number | null
+  inputTokens: number | null
+  availableReplyTokens: number | null
+}
+export function createConversation(session: Pick<ChatSession, 'chat' | 'reset'>, options?: { instructions?: string }): {
+  chat(prompt: string, options?: ChatOptions): Promise<string>
+  getHistory(): { role: 'user' | 'assistant'; content: string }[]
+}
+export interface ModelFileHandle extends FileSystemFileHandle {
+  queryPermission(options: {mode: 'read'}): Promise<PermissionState>
+  requestPermission(options: {mode: 'read'}): Promise<PermissionState>
+}
+export function rememberModelFile(handle: FileSystemFileHandle, key?: string): Promise<void>
+export function forgetModelFile(key?: string): Promise<void>
+export function reconnectModelFile(key?: string): Promise<
+  { state: 'select-again' } | { state: 'needs-permission'; handle: ModelFileHandle } |
+  { state: 'ready'; handle: ModelFileHandle; model: LocalModelDescriptor<'chat'> }
+>

@@ -1,6 +1,6 @@
 {
   "name": "@p2arthur/webinference-sdk",
-  "version": "0.1.1",
+  "version": "0.2.0-preview.2",
   "description": "Run browser-ready models from local files or Hugging Face for chat, image generation, and text classification.",
   "homepage": "https://github.com/p2arthur/webinference-sdk#readme",
   "keywords": [
@@ -28,10 +28,20 @@
       "types": "./index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./testing.d.ts",
+      "import": "./dist/testing.js"
     }
   },
   "types": "./index.d.ts",
-  "files": ["dist", "index.d.ts", "third-party-licenses", "CHANGELOG.md"],
+  "files": [
+    "dist",
+    "index.d.ts",
+    "testing.d.ts",
+    "third-party-licenses",
+    "CHANGELOG.md"
+  ],
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

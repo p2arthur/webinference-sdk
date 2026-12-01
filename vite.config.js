@@ -5,7 +5,7 @@ export default defineConfig({
     conditions: [...defaultClientConditions, 'onnxruntime-web-use-extern-wasm'],
   },
   build: {
-    lib: { entry: 'src/index.js', formats: ['es'], fileName: () => 'index.js' },
+    lib: { entry: { index: 'src/index.js', testing: 'src/testing.js' }, formats: ['es'], fileName: (_format, name) => name + '.js' },
   },
   worker: {
     // LiteRT-LM needs a classic worker for its WebAssembly loader.

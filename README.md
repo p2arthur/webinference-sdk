@@ -216,3 +216,35 @@ For a quick check, run `npm run benchmark -- --tasks chat --loads 1 --hub-loads 
 The JSON includes package and gzip chunk sizes, local folder scan and model-open times, and cold and cached Hub opens for SmolLM2. Startup timing starts at `openModel` and ends when the session is ready. It measures a fresh browser context for a cold run and a second tab in the same context for a cached run. Cold Hub startup includes the observed network time.
 
 Chat timing starts after the session reset, and first visible text is the first non-whitespace stream update. Output throughput retokenizes the visible text with the pinned tokenizer and uses the time from the first visible update until completion. Laya accuracy uses 24 synthetic tickets, and throughput uses three 1,024-message batches repeated from those cases. SD-Turbo records one initial render and four more seeded renders and checks the PNG signature and dimensions. These checks measure speed and basic behavior on this workload. Model quality and peak RAM or GPU memory need separate measurements.
+
+### Reuse downloaded weights
+
+Pass `allowWeightDownload: false` to `openModel(descriptor, options)` to run from a selected file or a cache snapshot. On failure, `WEIGHTS_UNAVAILABLE` includes `missingFiles` with paths, expected sizes, available bytes and cache states. A model descriptor is required in this mode. Runtime JavaScript and WASM may still need a connection.
+
+For a catalog LiteRT checkpoint, `await getCachedModelFile(descriptor, { signal })` returns its file-backed OPFS snapshot after incrementally verifying the pinned SHA-256. Use the manifest filename when saving it. A download link can use `URL.createObjectURL(file)`. For a save picker, obtain the destination in the click handler, then pipe `file.stream()` into its writable stream. Both paths avoid buffering a second copy of the weights.
+
+Use `rememberModelFile(handle, key)` to persist a user-selected file handle in IndexedDB. On a later visit, `reconnectModelFile(key)` returns `ready` with a local descriptor, `needs-permission` with the handle, or `select-again`. Request permission from a user gesture. For browsers with only a file input, use `scanLocalModels(input.files)` each visit. `forgetModelFile(key)` removes the saved handle.
+
+### Chat lifecycle
+
+Aborting a running LiteRT chat stops the stream and replaces the interrupted conversation on the loaded engine. Await rejection before sending another prompt. The error’s `recovery` reports worker usability, conversation state and whether output was emitted. A successful cancellation reports `usable` and `reset`. Other adapters currently close on an in-flight abort. Ambiguous inference failures report `unknown`.
+
+For independent project histories, make one `createConversation(session, { instructions })` handle per project and call `handle.chat(prompt, options)`. Handles on the same session serialize operations and restore only their completed turns. The application owns session disposal.
+
+Call `session.budget(prompt)` before generation. ONNX chat runs its tokenizer and history-trimming logic to report input tokens and available reply tokens. LiteRT reports the context limit and existing conversation token count. Its public runtime lacks a tokenizer for an unsent prompt, so the two prompt-dependent fields are `null`.
+
+### Testing chat integrations
+
+```js
+import { createTestChatAdapter } from '@p2arthur/webinference-sdk/testing'
+
+const adapter = createTestChatAdapter({
+  turns: [
+    async ({ token }) => { token('Hello'); token(' there') },
+    ({ loseDevice }) => loseDevice(),
+  ],
+})
+const session = await adapter.openModel(chatDescriptor)
+```
+
+The optional `load` callback can wait or emit load progress. Turn scripts receive the prompt, a cancellation signal and streaming callbacks. The fake uses the SDK’s chat session and worker transport. Its `openCount` lets tests verify reuse.
